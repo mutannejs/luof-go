@@ -47,11 +47,12 @@ Essa modelagem deve servir como base para que as operações abaixo sejam realiz
 * Operações de CRUD sobre **categorias**
 * Operações e agrupamentos simples de **links** por **categorias**
 
-### Próximas etapas
+### Desenvolver
 
-- [ ] Adicionar internacionalização
-- [ ] Implementar autorização e autenticação
-- [ ] Terminar documentação
+1. Instalar o **Go** em sua máquina local seguindo a documentação oficial: [https://go.dev/dl/](https://go.dev/dl/).
+2. Clonar o arquivo `.env.example` na raíz do projeto com o nome `.env`, e atualizá-lo com os valores referentes a configuração que será usada.
+3. Tornar executável e rodar o script `./scripts/git_hooks/install.sh` para copiar todos os hooks customizados do git para o diretório `./.git/hooks`.
+4. Para executar o projeto deve-se executar o comando `go run ./cmd/api/main.go`.
 
 ### Testes
 
@@ -77,10 +78,6 @@ De forma semelhante, é possível rodar o servidor passando a mesma tag:
 go run -tags=luuid_error ./cmd/api/main.go
 ```
 
-### Projeto inicial
-
-Esse repositório é parte de uma reformulação do projeto de mesmo nome disponibilizado no repositório https://github.com/mutannejs/luof, projeto implementando em **C** e somente com CLI.
-
 ### Comandos Úteis
 
 * `go vet ./...`: valida todos os arquivos go do projeto
@@ -96,3 +93,11 @@ Esse repositório é parte de uma reformulação do projeto de mesmo nome dispon
 * Testing in Go with Testify: https://betterstack.com/community/guides/scaling-go/golang-testify/
 * Padrões de commits: https://github.com/iuricode/padroes-de-commits
 * Quais Códigos de Status HTTP APIs REST Devem Usar?: https://apidog.com/pt/blog/which-http-status-codes-rest-apis-should-use/
+
+### Próximos passos
+
+O _todo_ foi movido para um arquivo markdown separado: [TODO.md](TODO.md)
+
+### Projeto inicial
+
+Esse repositório é parte de uma reformulação do projeto de mesmo nome disponibilizado no repositório https://github.com/mutannejs/luof, projeto implementando em **C** e somente com CLI.
