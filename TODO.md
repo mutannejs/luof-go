@@ -5,15 +5,34 @@
 #### Melhorar log
 
 - [X] Adicionar config
-- [ ] Adicionar log na rota GET all-root-categories
-- [ ] Adicionar log na rota GET /api/
+- [X] Adicionar log na rota GET all-root-categories
+- [X] Adicionar log na rota GET /api/
 
-#### Testes / Internacionalização / Tratamento de erro
+##### Internacionalização
 
-As três tarefas a seguir devem ser feitas em conjunto, ou pelo menos, feitas objetivando facilitar a implementação e integração com as demais.
+- [ ] Baixar `github.com/nicksnyder/go-i18n`
+- [ ] Criar li18n
+- [ ] Separar arquivos de tradução em diretório separado
+- [ ] Chamar li18n em todos lugares que estão utilizando textos mockados
+- [ ] Documentar
 
-- [ ] Implementar organização presente na branch i18n
-- [ ] Remover arquivos legados quando possível
+#### Especificação
+
+- Criar especificação da API usando Swagger (ou outra ferramenta)
+
+## A fazer
+
+#### Autorização e autenticação
+
+#### Documentar
+
+- Organização de arquivos
+- Tratamento de erro
+
+#### Readme
+
+- Adicionar seção de instalação
+- Adicionar outros links em Referências
 
 ##### Melhorar testes
 
@@ -25,49 +44,23 @@ As três tarefas a seguir devem ser feitas em conjunto, ou pelo menos, feitas ob
 - [ ] Permitir passar estruturas mais complexas para o tratamento de erros do request handler
 - [ ] Retornar o erro no request handler em um formato diferente do padrão (dentro de message)
 
-##### Internacionalização
-
-- [ ] Baixar `github.com/nicksnyder/go-i18n`
-- [ ] Criar li18n
-- [ ] Separar arquivos de tradução em diretório separado
-- [ ] Chamar li18n em todos lugares que estão utilizando textos mockados
-- [ ] Documentar
-
-## A fazer
-
 #### Log
 
 - Adicionar testes
-
-#### Autorização e autenticação
 
 #### Sanetização dos dados
 
 - Garantir que todo dado enviado ao banco de dados seja tratado
 - Adicionar testes específicos para este escopo: Sql injection, etc.
 
-#### Documentar
-
-- Organização de arquivos
-- Tratamento de erro
-
 #### 3 Pilares da observabilidade
 
 - Entender como pode ser empregado no projeto
-
-#### Especificação
-
-- Criar especificação da API usando Swagger (ou outra ferramenta)
 
 #### Pre-commit
 
 - Adicionar verficação se todo cc.NoContent é acompanhado de http.StatusNoContent
 - Analisar possibilidade de adicionar outra verificações, inclusive semelhantes a anterior
-
-#### Readme
-
-- Adicionar seção de instalação
-- Adicionar outros links em Referências
 
 #### Script de teste
 

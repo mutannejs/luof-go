@@ -41,8 +41,8 @@ func (cc *Context) LogRoute() error {
 	}
 
 	cc.Log.LogRoute(
-		cc.Request().URL.Path,
-		cc.Request().Method)
+		cc.Request().Method,
+		cc.Request().URL.Path)
 
 	return nil
 }

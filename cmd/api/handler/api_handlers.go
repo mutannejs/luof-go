@@ -1,16 +1,24 @@
 package handler
 
 import (
-	"strings"
 	"cmp"
 	"net/http"
 	"slices"
+	"strings"
+
+	"github.com/mutannejs/luof-go/cmd/api/custom"
 
 	"github.com/labstack/echo/v4"
 )
 
 func GetApi(c echo.Context) error {
-	var orderedRoutes = c.Echo().Routes()
+	var cc = c.(*custom.Context)
+
+	if err := cc.LogRoute(); err != nil {
+		return err
+	}
+
+	var orderedRoutes = cc.Echo().Routes()
 	slices.SortFunc(orderedRoutes, cmpRoutesByPath)
 
 	var respStr strings.Builder; respStr.WriteString("Available Routes:\n\n")
@@ -21,7 +29,7 @@ func GetApi(c echo.Context) error {
 		respStr.WriteString("\n")
 	}
 
-	return c.String(http.StatusOK, respStr.String())
+	return cc.String(http.StatusOK, respStr.String())
 }
 
 func cmpRoutesByPath(a, b *echo.Route) int {
