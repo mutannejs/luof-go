@@ -21,10 +21,10 @@ func TestGetAllRootCategories_Empty(t *testing.T) {
 
 	repo.On("GetAllRootCategories").Return(make([]domain.Category, 0), nil)
 
-	categories, err := alrc.Execute()
+	categories, vErr := alrc.Execute()
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Buscar todas as categorias raízes não deveria retornar erro")
 	assert.Len(
 		categories,
@@ -40,10 +40,10 @@ func TestGetAllRootCategories_NoEmpty(t *testing.T) {
 	var mockCategories = []domain.Category{mockCategory}
 	repo.On("GetAllRootCategories").Return(mockCategories, nil)
 
-	categories, err := alrc.Execute()
+	categories, vErr := alrc.Execute()
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Buscar todas as categorias raízes não deveria retornar erro")
 	assert.Len(
 		categories,

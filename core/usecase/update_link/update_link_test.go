@@ -55,7 +55,7 @@ func TestUpdateLink_Exists(t *testing.T) {
 		return true
 	})).Return(nil)
 
-	exists, err := ul.Execute(
+	exists, vErr := ul.Execute(
 		mockUidLink,
 		mockLink.Url,
 		mockLink.Name,
@@ -83,7 +83,7 @@ func TestUpdateLink_Exists(t *testing.T) {
 	assert.True(
 		exists,
 		"Deveria ser possível atualizar um link válido")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Atualizar um link válido não deveria retornar erro")
 }

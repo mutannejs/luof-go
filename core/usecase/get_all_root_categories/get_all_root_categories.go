@@ -16,7 +16,7 @@ func New(repo repository.Category) GetAllRootCategories {
 
 func (garcUseCase *GetAllRootCategories) Execute() (
 	categories []domain.Category,
-	vErr lerror.ValueError,
+	vErr *lerror.ValueError,
 ) {
 	categories, vErr = garcUseCase.Repo.GetAllRootCategories()
 	return

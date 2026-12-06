@@ -22,12 +22,12 @@ func (tmcUseCase *ToggleMainCategory) Execute(
 	linkUid uuid.UUID,
 	categoryUid uuid.UUID,
 	isMain bool,
-) (vErr lerror.ValueError) {
+) (vErr *lerror.ValueError) {
 	var exists bool
 
 	exists, vErr = tmcUseCase.CategoryRepo.Exists(categoryUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.CATEGORY_NOT_EXISTS)
@@ -35,7 +35,7 @@ func (tmcUseCase *ToggleMainCategory) Execute(
 
 	exists, vErr = tmcUseCase.LinkRepo.Exists(linkUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.LINK_NOT_EXISTS)
@@ -43,7 +43,7 @@ func (tmcUseCase *ToggleMainCategory) Execute(
 
 	exists, vErr = tmcUseCase.BelongsToRepo.Exists(linkUid, categoryUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.NOT_BELONGS)

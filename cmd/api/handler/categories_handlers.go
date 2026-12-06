@@ -29,7 +29,7 @@ func GetAllRootCategories(echoContext echo.Context) error {
 	garc := get_all_root_categories.New(cc.Repositories.Category)
 	categories, vErr := garc.Execute()
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -55,7 +55,7 @@ func GetCategoryByUid(echoContext echo.Context) error {
 	gcbu := get_category_by_uid.New(cc.Repositories.Category)
 	c, vErr := gcbu.Execute(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -81,7 +81,7 @@ func GetSubcategories(echoContext echo.Context) error {
 	gs := get_subcategories.New(cc.Repositories.Category)
 	subcategories, vErr := gs.Execute(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -105,7 +105,7 @@ func CreateCategory(echoContext echo.Context) error {
 		c.Description,
 		c.UseMarkdown)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -131,7 +131,7 @@ func DeleteCategory(echoContext echo.Context) error {
 	dc := delete_category.New(cc.Repositories.BelongsTo, cc.Repositories.Category)
 	vErr := dc.Execute(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -165,7 +165,7 @@ func InsertSubcategory(echoContext echo.Context) error {
 		fatherUid,
 		childUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -196,7 +196,7 @@ func RemoveSubcategory(echoContext echo.Context) error {
 	rsuc := remove_subcategory.New(cc.Repositories.Category)
 	vErr := rsuc.Execute(categoryUid, childUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -227,7 +227,7 @@ func UpdateCategory(echoContext echo.Context) error {
 		c.Description,
 		c.UseMarkdown)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 

@@ -38,10 +38,10 @@ func TestRemoveSubcategory_Exists(t *testing.T) {
 			mock.AnythingOfType("uuid.UUID"),
 		).Return(nil)
 
-	err := is.Execute(alternativeMockUidCategory, mockUidCategory)
+	vErr := is.Execute(alternativeMockUidCategory, mockUidCategory)
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Tentar remover uma subcategoria válida não deveria retornar erro")
 }
 

@@ -45,7 +45,7 @@ func (ts *TestSuite) makeTree() {
 	ts.insertSubcategory("terror", "serial_killer")
 }
 
-func (ts *TestSuite) insertSubcategory(father, child string) lerror.ValueError {
+func (ts *TestSuite) insertSubcategory(father, child string) *lerror.ValueError {
 	return ts.cr.InsertSubcategory(
 		categoriesTree[father].GetUid(),
 		categoriesTree[child].GetUid(),

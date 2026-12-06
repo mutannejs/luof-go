@@ -45,7 +45,7 @@ func TestGetSubcategories_CategoryExists(t *testing.T) {
 	cRepo.On("Exists", mockUidCategory).Return(true, nil)
 	cRepo.On("GetSubcategories", mockUidCategory).Return(mockCategories, nil)
 
-	subcategories, err := glbc.Execute(mockUidCategory)
+	subcategories, vErr := glbc.Execute(mockUidCategory)
 
 	assert.Contains(
 		subcategories,
@@ -55,8 +55,8 @@ func TestGetSubcategories_CategoryExists(t *testing.T) {
 		subcategories,
 		mockCategories[1],
 		"Todas as subcategorias no repositório devem ser retornadas pela função")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Buscar por uma categoria válida não deveria retornar erro")
 }
 
@@ -71,13 +71,13 @@ func TestGetSubcategories_EmptyCategory(t *testing.T) {
 	cRepo.On("Exists", mockUidCategory).Return(true, nil)
 	cRepo.On("GetSubcategories", mockUidCategory).Return(emptySubcategories, nil)
 
-	subcategories, err := glbc.Execute(mockUidCategory)
+	subcategories, vErr := glbc.Execute(mockUidCategory)
 
 	assert.Len(
 		subcategories,
 		0,
 		"Buscar as subcategorias de uma categoria vazia deveria retornar um array vazio")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Buscar por uma categoria válida não deveria retornar erro")
 }

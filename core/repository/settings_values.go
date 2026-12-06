@@ -14,7 +14,7 @@ type Repositories struct {
 }
 
 type SettingsValues struct {
-	GetConnection func (map[string]string) (*sql.DB, lerror.ValueError)
-	GetMigration func (*sql.DB) (*migrate.Migrate, lerror.ValueError)
+	GetConnection func (map[string]string) (*sql.DB, *lerror.ValueError)
+	GetMigration func (*sql.DB) (*migrate.Migrate, *lerror.ValueError)
 	GetRepositories func (*sql.DB) Repositories
 }

@@ -21,12 +21,12 @@ func (clUseCase *CreateLink) Execute(
 	name string,
 	description string,
 	useMarkdown bool,
-) (uid uuid.UUID, vErr lerror.ValueError) {
+) (uid uuid.UUID, vErr *lerror.ValueError) {
 	var link domain.Link
 
 	link, vErr = domain.NewLink(url, name, description, useMarkdown)
 
-	if vErr.IsNil() {
+	if vErr == nil {
 		vErr = clUseCase.Repo.Create(link)
 		uid = link.GetUid()
 	}

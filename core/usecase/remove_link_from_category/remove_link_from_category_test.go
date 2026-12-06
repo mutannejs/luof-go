@@ -92,9 +92,9 @@ func TestRemoveLinkFromCategory_Exists(t *testing.T) {
 			mock.AnythingOfType("uuid.UUID"),
 		).Return(true, nil)
 
-	err := rlfc.Execute(mockUidLink, mockUidCategory)
+	vErr := rlfc.Execute(mockUidLink, mockUidCategory)
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Tentar remover um link de uma categoria, tal que essa relação existe, não deveria retornar erro")
 }

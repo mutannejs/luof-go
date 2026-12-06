@@ -19,10 +19,10 @@ func New(btRepo repository.BelongsTo, cRepo repository.Category) DeleteCategory 
 
 func (dcUseCase *DeleteCategory) Execute(
 	uid uuid.UUID,
-) (vErr lerror.ValueError) {
+) (vErr *lerror.ValueError) {
 	exists, vErr := dcUseCase.CategoryRepo.Exists(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.CATEGORY_NOT_EXISTS)
@@ -30,7 +30,7 @@ func (dcUseCase *DeleteCategory) Execute(
 
 	hasLinks, vErr := dcUseCase.BelongsToRepo.HasLinks(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if hasLinks {
 		return lerror.GetConflict(domain.HAS_LINKS)
@@ -38,7 +38,7 @@ func (dcUseCase *DeleteCategory) Execute(
 
 	hasSubcategories, vErr := dcUseCase.CategoryRepo.HasSubcategories(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if hasSubcategories {
 		return lerror.GetConflict(domain.HAS_SUBCATEGORIES)

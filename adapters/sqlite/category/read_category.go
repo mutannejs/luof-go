@@ -12,7 +12,7 @@ import (
 func (cr *Category) AreRelated(
 	firstCategoryUid uuid.UUID,
 	secondCategoryUid uuid.UUID,
-) (areRelated bool, vErr lerror.ValueError) {
+) (areRelated bool, vErr *lerror.ValueError) {
 	var err = cr.DB.QueryRow(
 		`
 			SELECT father FROM (
@@ -72,7 +72,7 @@ func (cr *Category) AreRelated(
 	return
 }
 
-func (cr *Category) Exists(uid uuid.UUID) (exists bool, vErr lerror.ValueError) {
+func (cr *Category) Exists(uid uuid.UUID) (exists bool, vErr *lerror.ValueError) {
 	var err = cr.DB.QueryRow(
 		`SELECT name FROM category WHERE uid_category = ?`,
 		uid).Scan(new(string))
@@ -87,7 +87,7 @@ func (cr *Category) Exists(uid uuid.UUID) (exists bool, vErr lerror.ValueError) 
 	return
 }
 
-func (cr *Category) GetByUid(uid uuid.UUID) (l domain.Category, vErr lerror.ValueError) {
+func (cr *Category) GetByUid(uid uuid.UUID) (l domain.Category, vErr *lerror.ValueError) {
 	var err = cr.DB.QueryRow(
 			`SELECT
 				name,
@@ -113,7 +113,7 @@ func (cr *Category) GetByUid(uid uuid.UUID) (l domain.Category, vErr lerror.Valu
 }
 
 func (cr *Category) GetAllRootCategories() (
-	categories []domain.Category, vErr lerror.ValueError,
+	categories []domain.Category, vErr *lerror.ValueError,
 ) {
 	var rows, err = cr.DB.Query(
 		`
@@ -171,7 +171,7 @@ func (cr *Category) GetAllRootCategories() (
 
 func (cr *Category) GetSubcategories(
 	uid uuid.UUID,
-) (categories []domain.Category, vErr lerror.ValueError) {
+) (categories []domain.Category, vErr *lerror.ValueError) {
 	var rows, err = cr.DB.Query(
 		`
 			SELECT
@@ -229,7 +229,7 @@ func (cr *Category) GetSubcategories(
 
 func (cr *Category) HasSubcategories(
 	uid uuid.UUID,
-) (hasSubcategories bool, vErr lerror.ValueError) {
+) (hasSubcategories bool, vErr *lerror.ValueError) {
 	var err = cr.DB.QueryRow(
 		`SELECT 1 FROM category WHERE uid_father = ? LIMIT 1`,
 		uid).Scan(new(int))
@@ -247,7 +247,7 @@ func (cr *Category) HasSubcategories(
 func (cr *Category) IsAncestor(
 	ancestorUid uuid.UUID,
 	categoryUid uuid.UUID,
-) (isAncestor bool, vErr lerror.ValueError) {
+) (isAncestor bool, vErr *lerror.ValueError) {
 	var err = cr.DB.QueryRow(
 		`
 			WITH RECURSIVE ancestors
@@ -284,7 +284,7 @@ func (cr *Category) IsAncestor(
 func (cr *Category) IsSubcategory(
 	fatherUid uuid.UUID,
 	childUid uuid.UUID,
-) (isSubcategory bool, vErr lerror.ValueError) {
+) (isSubcategory bool, vErr *lerror.ValueError) {
 	var err = cr.DB.QueryRow(
 		`
 			SELECT name

@@ -24,12 +24,12 @@ func (ilicUseCase *InsertLinkInCategory) Execute(
 	linkUid uuid.UUID,
 	categoryUid uuid.UUID,
 	isMain bool,
-) (vErr lerror.ValueError) {
+) (vErr *lerror.ValueError) {
 	var exists bool
 
 	exists, vErr = ilicUseCase.BelongsToRepo.Exists(linkUid, categoryUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if exists {
 		return lerror.GetConflict(domain.ALREADY_BELONGS)
@@ -37,7 +37,7 @@ func (ilicUseCase *InsertLinkInCategory) Execute(
 
 	exists, vErr = ilicUseCase.CategoryRepo.Exists(categoryUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.CATEGORY_NOT_EXISTS)
@@ -45,7 +45,7 @@ func (ilicUseCase *InsertLinkInCategory) Execute(
 
 	exists, vErr = ilicUseCase.LinkRepo.Exists(linkUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.LINK_NOT_EXISTS)

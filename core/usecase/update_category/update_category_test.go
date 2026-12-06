@@ -54,7 +54,7 @@ func TestUpdateCategory_Exists(t *testing.T) {
 		return true
 	})).Return(nil)
 
-	exists, err := uc.Execute(
+	exists, vErr := uc.Execute(
 		mockUidCategory,
 		mockCategory.Name,
 		mockCategory.Description.Content,
@@ -80,7 +80,7 @@ func TestUpdateCategory_Exists(t *testing.T) {
 	assert.True(
 		exists,
 		"Deveria ser possível atualizar uma categoria válida")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Atualizar uma categoria válida não deveria retornar erro")
 }

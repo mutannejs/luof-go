@@ -126,6 +126,6 @@ func TrimResponse(mes, resp []byte) (string, string) {
 	return strings.TrimSpace(string(mes)), strings.TrimSpace(string(resp))
 }
 
-func GetMsgError(vErr lerror.ValueError) string {
+func GetMsgError(vErr *lerror.ValueError) string {
 	return vErr.GetErrors()[0].GetMessage()
 }

@@ -91,9 +91,9 @@ func TestToggleMainCategory_Exists(t *testing.T) {
 			mock.AnythingOfType("uuid.UUID"),
 		).Return(true, nil)
 
-	err := tmc.Execute(mockUidLink, mockUidCategory, false)
+	vErr := tmc.Execute(mockUidLink, mockUidCategory, false)
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Tentar inserir um link em uma categoria, ambos já relacionados, não deveria retornar erro")
 }

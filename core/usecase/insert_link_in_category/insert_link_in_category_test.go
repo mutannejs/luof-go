@@ -195,9 +195,9 @@ func TestInsertLinkInCategory_NotExists(t *testing.T) {
 			mock.AnythingOfType("uuid.UUID"),
 		).Return(true, nil)
 
-	err := ilic.Execute(mockUidLink, mockUidCategory, true)
+	vErr := ilic.Execute(mockUidLink, mockUidCategory, true)
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Tentar inserir um link em uma categoria, ambos ainda não relacionados, não deveria retornar erro")
 }

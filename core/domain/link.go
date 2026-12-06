@@ -43,7 +43,7 @@ func NewLink(
 	name string,
 	contentDescription string,
 	useMarkdown bool,
-) (link Link, vError lerror.ValueError) {
+) (link Link, vError *lerror.ValueError) {
 	var uid uuid.UUID
 	var err error
 

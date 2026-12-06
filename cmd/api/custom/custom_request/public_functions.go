@@ -51,18 +51,18 @@ func (cr *CRequest) RequestOperations(
 		return cr.err
 	}
 
-	var vErr lerror.ValueError
+	var vErr *lerror.ValueError
 	var params, body []byte
 
-	params = cr.getEncodedParams(values, validations, &vErr)
+	params = cr.getEncodedParams(values, validations, vErr)
 
-	if vErr.IsNil() {
-		body = cr.getEncodedJsonBody(values, validations, &vErr)
+	if vErr == nil {
+		body = cr.getEncodedJsonBody(values, validations, vErr)
 	}
 
 	cr.log.LogRequest(params, body, cr.method, cr.resolvedPath, vErr)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, vErr.GetErrors())
 	}
 

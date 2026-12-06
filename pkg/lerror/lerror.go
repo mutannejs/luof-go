@@ -18,10 +18,6 @@ type ValueError struct {
 	errors []MsgErrors
 }
 
-func (v *ValueError) IsNil() bool {
-	return len(v.errors) == 0
-}
-
 func (v *ValueError) GetCode() int {
 	return v.code
 }

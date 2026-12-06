@@ -44,12 +44,12 @@ func TestDeleteLink_Exists(t *testing.T) {
 	repo.On("Exists", mockUidLink).Return(true, nil)
 	repo.On("Delete", mockUidLink).Return(nil)
 
-	exists, err := dl.Execute(mockUidLink)
+	exists, vErr := dl.Execute(mockUidLink)
 
 	assert.True(
 		exists,
 		"Deveria ser possível deletar um link válido")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Deletar um link válido não deveria retornar erro")
 }

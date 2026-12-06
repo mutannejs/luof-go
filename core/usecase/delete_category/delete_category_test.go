@@ -50,10 +50,10 @@ func TestDeleteCategory_Exists(t *testing.T) {
 	cRepo.On("HasSubcategories", mock.AnythingOfType("uuid.UUID")).Return(false, nil)
 	cRepo.On("Delete", mockUidCategory).Return(nil)
 
-	err := dc.Execute(mockUidCategory)
+	vErr := dc.Execute(mockUidCategory)
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Deletar uma categoria válida não deveria retornar erro")
 }
 

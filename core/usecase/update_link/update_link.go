@@ -24,10 +24,10 @@ func (ulUseCase *UpdateLink) Execute(
 	name string,
 	description string,
 	useMarkdown bool,
-) (exists bool, vErr lerror.ValueError) {
+) (exists bool, vErr *lerror.ValueError) {
 	exists, vErr = ulUseCase.Repo.Exists(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return exists, lerror.GetNotFound(domain.LINK_NOT_EXISTS)
@@ -36,7 +36,7 @@ func (ulUseCase *UpdateLink) Execute(
 	var link domain.Link
 	link, vErr = domain.NewLink(url, name, description, useMarkdown)
 
-	if vErr.IsNil() {
+	if vErr == nil {
 		link.UpdatedAt = time.Now()
 		vErr = ulUseCase.Repo.Update(uid, link)
 	}

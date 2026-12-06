@@ -19,12 +19,12 @@ func New(repo repository.Category) RemoveSubcategory {
 func (isUseCase *RemoveSubcategory) Execute(
 	fatherUid uuid.UUID,
 	childUid uuid.UUID,
-) (vErr lerror.ValueError) {
+) (vErr *lerror.ValueError) {
 	var exists bool
 
 	exists, vErr = isUseCase.Repo.Exists(fatherUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.FATHER_NOT_EXISTS)
@@ -32,7 +32,7 @@ func (isUseCase *RemoveSubcategory) Execute(
 
 	exists, vErr = isUseCase.Repo.Exists(childUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.CHILD_NOT_EXISTS)
@@ -42,7 +42,7 @@ func (isUseCase *RemoveSubcategory) Execute(
 
 	isSubcategory, vErr = isUseCase.Repo.IsSubcategory(fatherUid, childUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !isSubcategory {
 		return lerror.GetNotFound(domain.NOT_IS_SUBCATEGORY)

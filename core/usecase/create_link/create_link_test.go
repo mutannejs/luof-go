@@ -23,7 +23,7 @@ func TestCreateLink(t *testing.T) {
 		return true
 	})).Return(nil)
 
-	uid, err := cl.Execute(
+	uid, vErr := cl.Execute(
 		mockLink.Url,
 		mockLink.Name,
 		mockLink.Description.Content,
@@ -45,7 +45,7 @@ func TestCreateLink(t *testing.T) {
 	assert.NotZero(
 		uid,
 		"Criação com dados válidos deveria retornar um uuid diferente de zero")
-	assert.True( 
-		err.IsNil(),
+	assert.Nil( 
+		vErr,
 		"Criação com dados válidos não deveria retornar erro")
 }

@@ -12,7 +12,7 @@ import (
 func (btr *BelongsTo) Exists(
 	linkUid uuid.UUID,
 	categoryUid uuid.UUID,
-) (exists bool, vErr lerror.ValueError) {
+) (exists bool, vErr *lerror.ValueError) {
 	var err = btr.DB.QueryRow(
 		`
 			SELECT uid_category
@@ -34,7 +34,7 @@ func (btr *BelongsTo) Exists(
 
 func (btr *BelongsTo) GetLinksByCategory(
 	uid uuid.UUID,
-) (links []domain.Link, vErr lerror.ValueError) {
+) (links []domain.Link, vErr *lerror.ValueError) {
 	var rows, err = btr.DB.Query(
 		`
 			SELECT
@@ -95,7 +95,7 @@ func (btr *BelongsTo) GetLinksByCategory(
 
 func (btr *BelongsTo) HasLinks(
 	uid uuid.UUID,
-) (hasLinks bool, vErr lerror.ValueError) {
+) (hasLinks bool, vErr *lerror.ValueError) {
 	var err = btr.DB.QueryRow(
 		`SELECT 1 FROM belongs_to WHERE uid_category = ? LIMIT 1`,
 		uid).Scan(new(int))

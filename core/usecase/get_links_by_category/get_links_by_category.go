@@ -19,12 +19,12 @@ func New(btRepo repository.BelongsTo, cRepo repository.Category) GetLinksByCateg
 
 func (glbcUseCase *GetLinksByCategory) Execute(
 	uid uuid.UUID,
-) (links []domain.Link, vErr lerror.ValueError) {
+) (links []domain.Link, vErr *lerror.ValueError) {
 	var exists bool
 	
 	exists, vErr = glbcUseCase.CategoryRepo.Exists(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	}
 

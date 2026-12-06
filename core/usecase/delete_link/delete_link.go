@@ -18,10 +18,10 @@ func New(repo repository.Link) DeleteLink {
 
 func (dlUseCase *DeleteLink) Execute(
 	uid uuid.UUID,
-) (exists bool, vErr lerror.ValueError) {
+) (exists bool, vErr *lerror.ValueError) {
 	exists, vErr = dlUseCase.Repo.Exists(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	}
 

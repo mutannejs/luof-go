@@ -34,7 +34,7 @@ func GetLinkByUid(c echo.Context) error {
 	glbu := get_link_by_uid.New(cc.Repositories.Link)
 	l, vErr := glbu.Execute(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -59,7 +59,7 @@ func CreateLink(c echo.Context) error {
 		l.Description,
 		l.UseMarkdown)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -85,7 +85,7 @@ func DeleteLink(c echo.Context) error {
 	dl := delete_link.New(cc.Repositories.Link)
 	_, vErr := dl.Execute(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -117,7 +117,7 @@ func UpdateLink(c echo.Context) error {
 		l.Description,
 		l.UseMarkdown)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 

@@ -10,30 +10,30 @@ import (
 )
 
 type ReadCategory interface {
-	Exists(uuid.UUID) (bool, lerror.ValueError)
-	GetByUid(uuid.UUID) (domain.Category, lerror.ValueError)
+	Exists(uuid.UUID) (bool, *lerror.ValueError)
+	GetByUid(uuid.UUID) (domain.Category, *lerror.ValueError)
 }
 
 type ReadSubcategory interface {
-	AreRelated(uuid.UUID, uuid.UUID) (bool, lerror.ValueError)
-	GetAllRootCategories() ([]domain.Category, lerror.ValueError)
-	GetSubcategories(uuid.UUID) ([]domain.Category, lerror.ValueError)
-	HasSubcategories(uuid.UUID) (bool, lerror.ValueError)
-	IsAncestor(uuid.UUID, uuid.UUID) (bool, lerror.ValueError)
-	IsSubcategory(uuid.UUID, uuid.UUID) (bool, lerror.ValueError)
+	AreRelated(uuid.UUID, uuid.UUID) (bool, *lerror.ValueError)
+	GetAllRootCategories() ([]domain.Category, *lerror.ValueError)
+	GetSubcategories(uuid.UUID) ([]domain.Category, *lerror.ValueError)
+	HasSubcategories(uuid.UUID) (bool, *lerror.ValueError)
+	IsAncestor(uuid.UUID, uuid.UUID) (bool, *lerror.ValueError)
+	IsSubcategory(uuid.UUID, uuid.UUID) (bool, *lerror.ValueError)
 }
 
 type WriteCategory interface {
-	Create(domain.Category) lerror.ValueError
-	Delete(uuid.UUID) lerror.ValueError
-	DeleteSubcategory(uuid.UUID) lerror.ValueError
-	InsertSubcategory(uuid.UUID, uuid.UUID, time.Time) lerror.ValueError
-	Update(uuid.UUID, domain.Category) lerror.ValueError
+	Create(domain.Category) *lerror.ValueError
+	Delete(uuid.UUID) *lerror.ValueError
+	DeleteSubcategory(uuid.UUID) *lerror.ValueError
+	InsertSubcategory(uuid.UUID, uuid.UUID, time.Time) *lerror.ValueError
+	Update(uuid.UUID, domain.Category) *lerror.ValueError
 }
 
 type WriteSubcategory interface {
-	DeleteSubcategory(uuid.UUID) lerror.ValueError
-	InsertSubcategory(uuid.UUID, uuid.UUID, time.Time) lerror.ValueError
+	DeleteSubcategory(uuid.UUID) *lerror.ValueError
+	InsertSubcategory(uuid.UUID, uuid.UUID, time.Time) *lerror.ValueError
 }
 
 type Category interface {

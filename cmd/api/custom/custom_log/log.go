@@ -99,8 +99,8 @@ func (l *CLog) ReturnInternalErr(err error) error {
  * Loga o erro passado como argumento e retorna [*echo.HTTPError] com
  * o código e erro informados
  */
-func (l *CLog) ReturnErr(vErr lerror.ValueError) error {
-	if vErr.IsNil() {
+func (l *CLog) ReturnErr(vErr *lerror.ValueError) error {
+	if vErr == nil {
 		return l.ReturnInternalErr(nil)
 	}
 
@@ -135,11 +135,11 @@ func (l *CLog) LogRequest(
 	bodyByteSlice []byte,
 	method string,
 	resolvedPath string,
-	vErr lerror.ValueError,
+	vErr *lerror.ValueError,
 ) {
 	var logReq *zerolog.Event
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		logReq = l.ErrLog()
 	} else {
 		logReq = l.InfoLog()
@@ -157,7 +157,7 @@ func (l *CLog) LogRequest(
 		logReq = logReq.RawJSON(LOG_KEY_PARAMS_PATH, paramsByteSlice)
 	}
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		errorsByteSlice, err := json.Marshal(vErr.GetErrors())
 		if err != nil {
 			logReq.Err(err).Send()

@@ -45,13 +45,13 @@ func TestGetLinkByUid_Exists(t *testing.T) {
 	repo.On("Exists", mockUidLink).Return(true, nil)
 	repo.On("GetByUid", mockUidLink).Return(mockLink, nil)
 
-	link, err := glbu.Execute(mockUidLink)
+	link, vErr := glbu.Execute(mockUidLink)
 
 	assert.Equal(
 		mockLink,
 		link,
 		"O link retornado pela função deve ser o mesmo retornado pelo repositório")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Buscar um link válido não deveria retornar erro")
 }

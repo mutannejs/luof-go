@@ -23,10 +23,10 @@ func (ucUseCase *UpdateCategory) Execute(
 	name string,
 	description string,
 	useMarkdown bool,
-) (exists bool, vErr lerror.ValueError) {
+) (exists bool, vErr *lerror.ValueError) {
 	exists, vErr = ucUseCase.Repo.Exists(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return exists, lerror.GetNotFound(domain.CATEGORY_NOT_EXISTS)
@@ -35,7 +35,7 @@ func (ucUseCase *UpdateCategory) Execute(
 	var category domain.Category
 	category, vErr = domain.NewCategory(name, description, useMarkdown)
 
-	if vErr.IsNil() {
+	if vErr == nil {
 		category.UpdatedAt = time.Now()
 		vErr = ucUseCase.Repo.Update(uid, category)
 	}

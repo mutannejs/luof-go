@@ -18,12 +18,12 @@ func New(repo repository.Link) GetLinkByUid {
 
 func (glbuUseCase *GetLinkByUid) Execute(
 	uid uuid.UUID,
-) (link domain.Link, vErr lerror.ValueError) {
+) (link domain.Link, vErr *lerror.ValueError) {
 	var exists bool
 
 	exists, vErr = glbuUseCase.Repo.Exists(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	}
 

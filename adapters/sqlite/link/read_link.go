@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func (lr *Link) Exists(uid uuid.UUID) (exists bool, vErr lerror.ValueError) {
+func (lr *Link) Exists(uid uuid.UUID) (exists bool, vErr *lerror.ValueError) {
 	var err = lr.DB.QueryRow(
 		`SELECT name FROM link WHERE uid_link = ?`,
 		uid).Scan(new(string))
@@ -24,7 +24,7 @@ func (lr *Link) Exists(uid uuid.UUID) (exists bool, vErr lerror.ValueError) {
 	return
 }
 
-func (lr *Link) GetByUid(uid uuid.UUID) (l domain.Link, vErr lerror.ValueError) {
+func (lr *Link) GetByUid(uid uuid.UUID) (l domain.Link, vErr *lerror.ValueError) {
 	var err = lr.DB.QueryRow(
 			`SELECT
 				url,

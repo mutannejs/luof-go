@@ -73,7 +73,7 @@ func NewCategory(
 	name string,
 	contentDescription string,
 	useMarkdown bool,
-) (category Category, vError lerror.ValueError) {
+) (category Category, vError *lerror.ValueError) {
 	var uid uuid.UUID
 	var err error
 

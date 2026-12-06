@@ -72,13 +72,13 @@ func TestSetValidateErr_Success(t *testing.T) {
 		
 	var validations = interfaces.GetCategorySchema
 	var gc = interfaces.GetCategory{}
-	var vErr = lerror.ValueError{}
+	var vErr = new(lerror.ValueError)
 
 	var issues = validations.Parse(paramsSuccess, &gc)
-	cr.setValidateErr(issues, &vErr, VALIDATE_PARAMS_ERR)
+	cr.setValidateErr(issues, vErr, VALIDATE_PARAMS_ERR)
 
 	assert.True(
-		vErr.IsNil(),
+		vErr == nil,
 		"setValidateErr não deveria adicionar nenhum erro a vErr se passado parâmetros válidos ao CRequest")
 }
 
@@ -97,10 +97,10 @@ func TestSetValidateErr_Errors(t *testing.T) {
 
 	var validations = interfaces.GetCategorySchema
 	var gc = interfaces.GetCategory{}
-	var vErr = lerror.ValueError{}
+	var vErr = new(lerror.ValueError)
 
 	var issues = validations.Parse(paramsError, &gc)
-	cr.setValidateErr(issues, &vErr, VALIDATE_PARAMS_ERR)
+	cr.setValidateErr(issues, vErr, VALIDATE_PARAMS_ERR)
 
 	var expectedErrors = []string{"categoryUid: must be a valid UUID"}
 	var expectedMessage = VALIDATE_PARAMS_ERR
@@ -131,15 +131,15 @@ func TestGetEncodedParams_Success(t *testing.T) {
 
 	var validations = interfaces.GetCategorySchema
 	var gc = interfaces.GetCategory{}
-	var vErr = lerror.ValueError{}
+	var vErr = new(lerror.ValueError)
 
 	cr.getEncodedParams(
 		RequestValues{ Params: &gc },
 		RequestValidations{ Params: validations },
-		&vErr)
+		vErr)
 
 	assert.True(
-		vErr.IsNil(),
+		vErr == nil,
 		"getEncodedParams não deveria adicionar nenhum erro a vErr se passado parâmetros válidos ao CRequest")
 }
 
@@ -158,12 +158,12 @@ func TestGetEncodedParams_Error(t *testing.T) {
 
 	var validations = interfaces.GetCategorySchema
 	var gc = interfaces.GetCategory{}
-	var vErr = lerror.ValueError{}
+	var vErr = new(lerror.ValueError)
 
 	paramsByteSlice := cr.getEncodedParams(
 		RequestValues{ Params: &gc },
 		RequestValidations{ Params: validations },
-		&vErr)
+		vErr)
 
 	var expectedParams, _ = json.Marshal(paramsError)
 	var expectedErrors = []string{"categoryUid: must be a valid UUID"}
@@ -200,15 +200,15 @@ func TestGetEncodedJsonBody_Success(t *testing.T) {
 
 	var validations = interfaces.SaveCategorySchema
 	var sc = interfaces.SaveCategory{}
-	var vErr = lerror.ValueError{}
+	var vErr = new(lerror.ValueError)
 
 	cr.getEncodedJsonBody(
 		RequestValues{ JsonBody: &sc },
 		RequestValidations{ JsonBody: validations },
-		&vErr)
+		vErr)
 
 	assert.True(
-		vErr.IsNil(),
+		vErr == nil,
 		"getEncodedJsonBody não deveria adicionar nenhum erro a vErr se passado parâmetros válidos ao CRequest")
 }
 
@@ -227,12 +227,12 @@ func TestGetEncodedJsonBody_Error(t *testing.T) {
 
 	var validations = interfaces.SaveCategorySchema
 	var sc = interfaces.SaveCategory{}
-	var vErr = lerror.ValueError{}
+	var vErr = new(lerror.ValueError)
 
 	cr.getEncodedJsonBody(
 		RequestValues{ JsonBody: &sc },
 		RequestValidations{ JsonBody: validations },
-		&vErr)
+		vErr)
 
 	assert.Len(
 		vErr.GetErrors(),

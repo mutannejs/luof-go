@@ -201,10 +201,10 @@ func TestInsertSubcategory_NotExists(t *testing.T) {
 			mock.AnythingOfType("time.Time"),
 		).Return(nil)
 
-	err := is.Execute(alternativeMockUidCategory, mockUidCategory)
+	vErr := is.Execute(alternativeMockUidCategory, mockUidCategory)
 
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Tentar inserir uma subcategoria em outra categoria, ambas não relacionadas, não deveria retornar erro")
 }
 

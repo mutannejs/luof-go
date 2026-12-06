@@ -20,12 +20,12 @@ func (ccUseCase *CreateCategory) Execute(
 	name string,
 	description string,
 	useMarkdown bool,
-) (uid uuid.UUID, vErr lerror.ValueError) {
+) (uid uuid.UUID, vErr *lerror.ValueError) {
 	var category domain.Category
 
 	category, vErr = domain.NewCategory(name, description, useMarkdown)
 
-	if vErr.IsNil() {
+	if vErr == nil {
 		vErr = ccUseCase.Repo.Create(category)
 		uid = category.GetUid()
 	}

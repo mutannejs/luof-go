@@ -21,7 +21,7 @@ func New(repo repository.Category) InsertSubcategory {
 func (isUseCase *InsertSubcategory) Execute(
 	fatherUid uuid.UUID,
 	childUid uuid.UUID,
-) (vErr lerror.ValueError) {
+) (vErr *lerror.ValueError) {
 	var isAncestor, isSubcategory bool
 
 	if fatherUid == childUid {
@@ -30,7 +30,7 @@ func (isUseCase *InsertSubcategory) Execute(
 
 	isSubcategory, vErr = isUseCase.Repo.IsSubcategory(fatherUid, childUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if isSubcategory {
 		return lerror.GetConflict(domain.IS_SUBCATEGORY)
@@ -38,7 +38,7 @@ func (isUseCase *InsertSubcategory) Execute(
 
 	isAncestor, vErr = isUseCase.Repo.IsAncestor(childUid, fatherUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if isAncestor {
 		return lerror.GetConflict(domain.ANCESTOR_NOT_BECOME_A_SUBCATEGORY)
@@ -48,7 +48,7 @@ func (isUseCase *InsertSubcategory) Execute(
 
 	exists, vErr = isUseCase.Repo.Exists(fatherUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.FATHER_NOT_EXISTS)
@@ -56,7 +56,7 @@ func (isUseCase *InsertSubcategory) Execute(
 
 	exists, vErr = isUseCase.Repo.Exists(childUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	} else if !exists {
 		return lerror.GetNotFound(domain.CHILD_NOT_EXISTS)

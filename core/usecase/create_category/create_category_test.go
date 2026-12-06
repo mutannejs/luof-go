@@ -23,7 +23,7 @@ func TestCreateCategory(t *testing.T) {
 		return true
 	})).Return(nil)
 
-	uid, err := cc.Execute(
+	uid, vErr := cc.Execute(
 		mockCategory.Name,
 		mockCategory.Description.Content,
 		mockCategory.Description.UseMarkdown,
@@ -43,7 +43,7 @@ func TestCreateCategory(t *testing.T) {
 	assert.NotZero(
 		uid,
 		"Criação com dados válidos deveria retornar um uuid diferente de zero")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Criação com dados válidos não deveria retornar erro")
 }

@@ -45,13 +45,13 @@ func TestGetCategoryByUid_Exists(t *testing.T) {
 	repo.On("Exists", mockUidCategory).Return(true, nil)
 	repo.On("GetByUid", mockUidCategory).Return(mockCategory, nil)
 
-	category, err := gcbu.Execute(mockUidCategory)
+	category, vErr := gcbu.Execute(mockUidCategory)
 
 	assert.Equal(
 		mockCategory,
 		category,
 		"A categoria retornada pela função deve ser a mesma retornada pelo repositório")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Buscar uma categoria válida não deveria retornar erro")
 }

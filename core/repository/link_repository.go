@@ -8,14 +8,14 @@ import (
 )
 
 type ReadLink interface {
-	Exists(uuid.UUID) (bool, lerror.ValueError)
-	GetByUid(uuid.UUID) (domain.Link, lerror.ValueError)
+	Exists(uuid.UUID) (bool, *lerror.ValueError)
+	GetByUid(uuid.UUID) (domain.Link, *lerror.ValueError)
 }
 
 type WriteLink interface {
-	Create(domain.Link) lerror.ValueError
-	Delete(uuid.UUID) lerror.ValueError
-	Update(uuid.UUID, domain.Link) lerror.ValueError
+	Create(domain.Link) *lerror.ValueError
+	Delete(uuid.UUID) *lerror.ValueError
+	Update(uuid.UUID, domain.Link) *lerror.ValueError
 }
 
 type Link interface {

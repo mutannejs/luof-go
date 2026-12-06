@@ -34,7 +34,7 @@ func GetLinksByCategory(echoContext echo.Context) error {
 	glbc := get_links_by_category.New(cc.Repositories.BelongsTo, cc.Repositories.Category)
 	links, vErr := glbc.Execute(categoryUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -75,7 +75,7 @@ func InsertLinkInCategory(echoContext echo.Context) error {
 		categoryUid,
 		cbt.IsMain)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -109,7 +109,7 @@ func RemoveLinkFromCategory(echoContext echo.Context) error {
 		cc.Repositories.Link)
 	vErr := rlfc.Execute(linkUid, categoryUid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 
@@ -153,7 +153,7 @@ func ToggleMainCategory(echoContext echo.Context) error {
 		categoryUid,
 		ubt.IsMain)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return cc.Log.ReturnErr(vErr)
 	}
 

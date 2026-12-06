@@ -47,7 +47,7 @@ func TestGetLinksByCategory_CategoryExists(t *testing.T) {
 	cRepo.On("Exists", mockUidCategory).Return(true, nil)
 	btRepo.On("GetLinksByCategory", mockUidCategory).Return(mockLinks, nil)
 
-	links, err := glbc.Execute(mockUidCategory)
+	links, vErr := glbc.Execute(mockUidCategory)
 
 	assert.Contains(
 		links,
@@ -57,7 +57,7 @@ func TestGetLinksByCategory_CategoryExists(t *testing.T) {
 		links,
 		mockLinks[1],
 		"Todos os links armazenados no repositório devem ser retornados pela função")
-	assert.True(
-		err.IsNil(),
+	assert.Nil(
+		vErr,
 		"Buscar por uma categoria válida não deveria retornar erro")
 }

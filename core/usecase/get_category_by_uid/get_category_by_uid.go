@@ -18,12 +18,12 @@ func New(repo repository.Category) GetCategoryByUid {
 
 func (gcbuUseCase *GetCategoryByUid) Execute(
 	uid uuid.UUID,
-) (category domain.Category, vErr lerror.ValueError) {
+) (category domain.Category, vErr *lerror.ValueError) {
 	var exists bool
 
 	exists, vErr = gcbuUseCase.Repo.Exists(uid)
 
-	if !vErr.IsNil() {
+	if vErr != nil {
 		return
 	}
 
