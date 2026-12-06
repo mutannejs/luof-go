@@ -3,8 +3,9 @@ package custom_request
 import (
 	"io"
 
-	"github.com/Oudwins/zog"
 	"github.com/mutannejs/luof-go/cmd/api/custom/custom_log"
+
+	"github.com/Oudwins/zog"
 )
 
 /**

@@ -3,9 +3,10 @@ package custom_request
 import (
 	"net/http"
 
+	"github.com/mutannejs/luof-go/pkg/lerror"
+
 	"github.com/Oudwins/zog"
 	"github.com/labstack/echo/v4"
-	"github.com/mutannejs/luof-go/pkg/lerror"
 )
 
 // Valida os parâmetros enviados na URL com base no schema

@@ -7,13 +7,26 @@ import (
 	"github.com/mutannejs/luof-go/pkg/lerror"
 
 	"github.com/Oudwins/zog"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
 )
 
-const (
-	JSON_BODY_ERR = "the request body could not be interpreted in JSON format"
-	PARAMS_ERR = "the path params could not be converted in JSON format"
-	VALIDATE_BODY_ERR = "errors occurred during the validation of the request body"
-	VALIDATE_PARAMS_ERR = "errors occurred during the validation of the request parameters"
+var (
+	JSON_BODY_ERR = &i18n.Message{
+		ID: "JSON_BODY_ERR",
+		One: "the request body could not be interpreted in JSON format",
+	}
+	PARAMS_ERR = &i18n.Message{
+		ID: "PARAMS_ERR",
+		One: "the path params could not be converted in JSON format",
+	}
+	VALIDATE_BODY_ERR = &i18n.Message{
+		ID: "VALIDATE_BODY_ERR",
+		One: "errors occurred during the validation of the request body",
+	}
+	VALIDATE_PARAMS_ERR = &i18n.Message{
+		ID: "VALIDATE_PARAMS_ERR",
+		One: "errors occurred during the validation of the request parameters",
+	}
 )
 
 // Valida o corpo da requisição, em formato json, e os retorna

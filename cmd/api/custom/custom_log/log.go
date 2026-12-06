@@ -5,21 +5,47 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/labstack/echo/v4"
 	"github.com/mutannejs/luof-go/pkg/lerror"
+
+	"github.com/labstack/echo/v4"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )
 
-const (
-	LOG_KEY_ERRORS = "errors"
-	LOG_KEY_JSON_BODY = "json_body"
-	LOG_KEY_METHOD = "method"
-	LOG_KEY_PARAMS_PATH = "params_path"
-	LOG_KEY_PATH = "path"
-	LOG_KEY_STATUS_CODE = "status_code"
-	LOG_KEY_UID = "log_uid"
-	UNKNOWN_ERROR = "unknown error"
+var (
+	LOG_KEY_ERRORS = &i18n.Message{
+		ID: "LOG_KEY_ERRORS",
+		One: "errors",
+	}
+	LOG_KEY_JSON_BODY = &i18n.Message{
+		ID: "LOG_KEY_JSON_BODY",
+		One: "json_body",
+	}
+	LOG_KEY_METHOD = &i18n.Message{
+		ID: "LOG_KEY_METHOD",
+		One: "method",
+	}
+	LOG_KEY_PARAMS_PATH = &i18n.Message{
+		ID: "LOG_KEY_PARAMS_PATH",
+		One: "params_path",
+	}
+	LOG_KEY_PATH = &i18n.Message{
+		ID: "LOG_KEY_PATH",
+		One: "path",
+	}
+	LOG_KEY_STATUS_CODE = &i18n.Message{
+		ID: "LOG_KEY_STATUS_CODE",
+		One: "status_code",
+	}
+	LOG_KEY_UID = &i18n.Message{
+		ID: "LOG_KEY_UID",
+		One: "log_uid",
+	}
+	UNKNOWN_ERROR = &i18n.Message{
+		ID: "UNKNOWN_ERROR",
+		One: "unknown error",
+	}
 )
 
 /**

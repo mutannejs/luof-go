@@ -9,6 +9,7 @@ import (
 	"github.com/mutannejs/luof-go/cmd/api/interfaces"
 	"github.com/mutannejs/luof-go/core/domain"
 	"github.com/mutannejs/luof-go/pkg/lerror"
+
 	"github.com/stretchr/testify/assert"
 )
 

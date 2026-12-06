@@ -10,7 +10,7 @@
 
 ##### Internacionalização
 
-- [ ] Baixar `github.com/nicksnyder/go-i18n`
+- [X] Baixar `github.com/nicksnyder/go-i18n`
 - [ ] Criar li18n
 - [ ] Separar arquivos de tradução em diretório separado
 - [ ] Chamar li18n em todos lugares que estão utilizando textos mockados

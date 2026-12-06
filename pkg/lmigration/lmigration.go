@@ -7,6 +7,10 @@ import (
 	_ "github.com/golang-migrate/migrate/v4/source/file"
 )
 
+const (
+	LINK_TABLE_MIGRATION uint = 1764809880
+)
+
 var (
 	ErrNoChange = migrate.ErrNoChange
 )

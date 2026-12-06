@@ -7,11 +7,18 @@ import (
 	"github.com/mutannejs/luof-go/pkg/luuid"
 
 	"github.com/google/uuid"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
 )
 
-const (
-	LINK_ERROR_NEW = "error instantiate new link"
-	LINK_NOT_EXISTS = "the searched link does not exist"
+var (
+	LINK_ERROR_NEW = &i18n.Message{
+		ID: "LINK_ERROR_NEW",
+		One: "error instantiate new link",
+	}
+	LINK_NOT_EXISTS = &i18n.Message{
+		ID: "LINK_NOT_EXISTS",
+		One: "the searched link does not exist",
+	}
 )
 
 type Link struct {
@@ -42,7 +49,7 @@ func NewLink(
 
 	uid, err = luuid.New()
 	if err != nil {
-		vError = lerror.GetInternals(LINK_ERROR_NEW, err.Error())
+		vError = lerror.GetInternals(LINK_ERROR_NEW, err)
 		return
 	}
 
