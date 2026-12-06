@@ -6,19 +6,11 @@ import (
 	"github.com/nicksnyder/go-i18n/v2/i18n"
 )
 
-// 400: Bad Request
-
-const BAD_REQUEST = 400
-
-func GetBadRequests(errMsg *i18n.Message, errors ...string) ValueError {
-	return getErrors(BAD_REQUEST, li18n.NewI18nMessage(errMsg), errors...)
-}
-
 // 404: Not Found
 
 const NOT_FOUND = 404
 
-func GetNotFound(errMsg *i18n.Message) ValueError {
+func GetNotFound(errMsg *i18n.Message) *ValueError {
 	return getError(NOT_FOUND, li18n.NewI18nMessage(errMsg))
 }
 
@@ -26,7 +18,7 @@ func GetNotFound(errMsg *i18n.Message) ValueError {
 
 const CONFLICT = 409
 
-func GetConflict(errMsg *i18n.Message) ValueError {
+func GetConflict(errMsg *i18n.Message) *ValueError {
 	return getError(CONFLICT, li18n.NewI18nMessage(errMsg))
 }
 
@@ -34,31 +26,41 @@ func GetConflict(errMsg *i18n.Message) ValueError {
 
 const INTERNAL_SERVER_ERROR = 500
 
-func GetInternal(err error) ValueError {
+func GetInternal(err error) *ValueError {
 	if err == nil {
-		return ValueError{}
+		return nil
 	}
 	return getError(INTERNAL_SERVER_ERROR, li18n.NewErrMessage(err))
 }
 
-func GetInternals(errMsg *i18n.Message, errors ...error) ValueError {
-	return getErrors(INTERNAL_SERVER_ERROR, li18n.NewI18nMessage(errMsg), errors...)
+func GetInternals(
+	errMsg *i18n.Message,
+	i18nErrs ...*li18n.Message,
+) *ValueError {
+	return getErrors(
+		INTERNAL_SERVER_ERROR,
+		li18n.NewI18nMessage(errMsg),
+		i18nErrs...)
 }
 
 // funções auxiliares
 
-func getError(code int, errMsg *li18n.Message) ValueError {
+func getError(code int, errMsg *li18n.Message) *ValueError {
 	return getErrors(code, errMsg)
 }
 
-func getErrors(code int, errMsg *li18n.Message, errors ...error) ValueError {
-	var errs = make([]error, 0)
+func getErrors(
+	code int,
+	errMsg *li18n.Message,
+	i18nErrs ...*li18n.Message,
+) *ValueError {
+	var errs = make([]*li18n.Message, 0)
 
-	if errors != nil {
-		errs = errors
+	if i18nErrs != nil {
+		errs = i18nErrs
 	}
 
-	return ValueError{
+	return &ValueError{
 		code,
 		[]MsgErrors{
 			{errMsg, errs},

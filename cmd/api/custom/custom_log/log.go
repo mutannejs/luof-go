@@ -113,7 +113,8 @@ func (l *CLog) ReturnErr(vErr *lerror.ValueError) error {
 		Int(LOG_KEY_STATUS_CODE, vErr.GetCode()).
 		RawJSON(LOG_KEY_ERRORS, errorsByteSlice).
 		Send()
-	return echo.NewHTTPError(vErr.GetCode(), vErr.GetErrors())
+
+		return echo.NewHTTPError(vErr.GetCode(), vErr.GetErrors())
 }
 
 /**

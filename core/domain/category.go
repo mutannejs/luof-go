@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/mutannejs/luof-go/pkg/lerror"
+	"github.com/mutannejs/luof-go/pkg/li18n"
 	"github.com/mutannejs/luof-go/pkg/luuid"
 
 	"github.com/google/uuid"
@@ -75,11 +76,13 @@ func NewCategory(
 	useMarkdown bool,
 ) (category Category, vError *lerror.ValueError) {
 	var uid uuid.UUID
-	var err error
+	var i18nErr *i18n.Message
 
-	uid, err = luuid.New()
-	if err != nil {
-		vError = lerror.GetInternals(CATEGORY_ERROR_NEW, err)
+	uid, i18nErr = luuid.New()
+	if i18nErr != nil {
+		vError = lerror.GetInternals(
+			CATEGORY_ERROR_NEW,
+			li18n.NewI18nMessage(i18nErr))
 		return
 	}
 

@@ -54,5 +54,13 @@ func New(
 	sendJson func(code int, i any) error,
 	err error,
 ) *CRequest {
-	return &CRequest{log, method, path, resolvedPath, body, getParam, sendJson, err}
+	return &CRequest{
+		log,
+		method,
+		path,
+		resolvedPath,
+		body,
+		getParam,
+		sendJson,
+		err}
 }

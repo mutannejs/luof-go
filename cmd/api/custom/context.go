@@ -6,7 +6,7 @@ import (
 	"github.com/mutannejs/luof-go/core/repository"
 	"github.com/mutannejs/luof-go/pkg/lerror"
 	"github.com/mutannejs/luof-go/pkg/luuid"
-	
+
 	"github.com/google/uuid"
 	"github.com/labstack/echo/v4"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
@@ -55,14 +55,14 @@ func (cc *Context) initLog() error {
 	cc.Log = custom_log.CLog{}
 
 	var uid uuid.UUID
-	var err error
+	var i18nErr *i18n.Message
 
-	if uid, err = luuid.New(); err != nil {
-		vErr := lerror.GetInternals(LOG_UID_ERR, err)
-		err = cc.Log.ReturnErr(vErr)
+	if uid, i18nErr = luuid.New(); i18nErr != nil {
+		vErr := lerror.GetInternals(i18nErr)
+		return cc.Log.ReturnErr(vErr)
 	} else {
 		cc.Log.SetUid(uid.String())
 	}
 
-	return err
+	return nil
 }
