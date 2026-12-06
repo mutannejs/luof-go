@@ -23,6 +23,7 @@ type Context struct {
 	echo.Context
 	Repositories repository.Repositories
 	Log custom_log.CLog
+	I18nBundle *i18n.Bundle
 }
 
 func (cc *Context) Init() *custom_request.CRequest {

@@ -1,19 +1,19 @@
 package li18n
 
 import (
+	"path/filepath"
+
+	"github.com/BurntSushi/toml"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
+	"golang.org/x/text/language"
 )
 
-type Message struct {
-	I18nMessage *i18n.Message
-	ErrMessage error
-}
+func GetBundle () *i18n.Bundle {
+	bundle := i18n.NewBundle(language.English)
+	bundle.RegisterUnmarshalFunc("toml", toml.Unmarshal)
 
-func NewI18nMessage(i18nMsg *i18n.Message) *Message {
-	return &Message{I18nMessage: i18nMsg}
-}
+	var rootPath string = filepath.Join("..", "..", "locales")
+	bundle.LoadMessageFile(filepath.Join(rootPath, "es.toml"))
 
-func NewErrMessage(errMsg error) *Message {
-	return &Message{ErrMessage: errMsg}
+	return bundle
 }
-

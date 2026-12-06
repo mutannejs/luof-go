@@ -10,9 +10,11 @@ import (
 	"github.com/mutannejs/luof-go/cmd/api/route"
 	"github.com/mutannejs/luof-go/core/repository"
 	"github.com/mutannejs/luof-go/pkg/lenv"
+	"github.com/mutannejs/luof-go/pkg/li18n"
 	"github.com/mutannejs/luof-go/pkg/lmigration"
 
 	"github.com/labstack/echo/v4"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
 	"github.com/rs/zerolog/log"
 )
 
@@ -26,6 +28,7 @@ func main() {
 		err error
 		db *sql.DB
 		repoSettings adapters.RepositorySettings
+		bundle *i18n.Bundle
 	)
 
 	env, err = lenv.Load()
@@ -67,12 +70,22 @@ func main() {
 		log.Info().Msg("migrations completed successfully")
 	}
 
-	if startServer(env, repoSettings.GetRepositories(db)) != nil {
+	bundle = li18n.GetBundle()
+
+	if startServer(
+		env,
+		repoSettings.GetRepositories(db),
+		bundle,
+	) != nil {
 		log.Error().Err(err).Msg("error start server api")
 	}
 }
 
-func startServer(env map[string]string, repositories repository.Repositories) error {
+func startServer(
+	env map[string]string,
+	repositories repository.Repositories,
+	bundle *i18n.Bundle,
+) error {
 	var address string
 
 	if envPort, exists := env["SERVER_PORT"]; exists {
@@ -85,7 +98,7 @@ func startServer(env map[string]string, repositories repository.Repositories) er
 
 	e.HideBanner = true
 
-	middleware.SetMiddleware(e, repositories)
+	middleware.SetMiddleware(e, repositories, bundle)
 	route.SetRootRoutes(e)
 
 	return e.Start(address)

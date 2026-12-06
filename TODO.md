@@ -11,9 +11,9 @@
 ##### Internacionalização
 
 - [X] Baixar `github.com/nicksnyder/go-i18n`
-- [ ] Criar li18n
+- [X] Criar li18n
 - [ ] Separar arquivos de tradução em diretório separado
-- [ ] Chamar li18n em todos lugares que estão utilizando textos mockados
+- [X] Chamar li18n em todos lugares que estão utilizando textos mockados
 - [ ] Documentar
 
 #### Especificação

@@ -2,9 +2,11 @@ package custom_request
 
 import (
 	"encoding/json"
+	"errors"
 	"strings"
 
 	"github.com/mutannejs/luof-go/pkg/lerror"
+	"github.com/mutannejs/luof-go/pkg/li18n"
 
 	"github.com/Oudwins/zog"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
@@ -53,10 +55,13 @@ func (cr *CRequest) getEncodedJsonBody(
 	encodedBody, encodedBodyErr := json.Marshal(bodyMap)
 
 	if bodyErr != nil || encodedBodyErr != nil {
-		vErr.AppendErr(JSON_BODY_ERR)
+		vErr.AppendErr(li18n.NewI18nMessage(JSON_BODY_ERR))
 	} else if validations.JsonBody != nil {
 		parseErrs := validations.JsonBody.Parse(bodyMap, values.JsonBody)
-		cr.setValidateErr(parseErrs, vErr, VALIDATE_BODY_ERR)
+		cr.setValidateErr(
+			parseErrs,
+			vErr,
+			li18n.NewI18nMessage(VALIDATE_BODY_ERR))
 	}
 
 	return
@@ -84,10 +89,13 @@ func (cr *CRequest) getEncodedParams(
 	encodedParams, encodedParamsErr := json.Marshal(paramsMap)
 
 	if encodedParamsErr != nil {
-		vErr.AppendErr(PARAMS_ERR)
+		vErr.AppendErr(li18n.NewI18nMessage(PARAMS_ERR))
 	} else if validations.Params != nil {
 		parseErrs := validations.Params.Parse(paramsMap, values.Params)
-		cr.setValidateErr(parseErrs, vErr, VALIDATE_PARAMS_ERR)
+		cr.setValidateErr(
+			parseErrs,
+			vErr,
+			li18n.NewI18nMessage(VALIDATE_PARAMS_ERR))
 	}
 
 	return
@@ -115,16 +123,17 @@ func (cr *CRequest) getPathParams() map[string]any {
 func (cr * CRequest) setValidateErr(
 	parseErrs zog.ZogIssueList,
 	vErr *lerror.ValueError,
-	msgError string,
+	msgError *li18n.Message,
 ) {
 	if parseErrs == nil {
 		return
 	}
 
-	var errs = make([]string, len(parseErrs))
+	var errs = make([]*li18n.Message, len(parseErrs))
 
 	for index, issue := range parseErrs {
-		errs[index] = strings.Join(issue.Path, ".") + ": " + issue.Message
+		errs[index] = li18n.NewErrMessage(
+			errors.New(strings.Join(issue.Path, ".") + ": " + issue.Message))
 	}
 
 	vErr.AppendErr(msgError, errs...)
