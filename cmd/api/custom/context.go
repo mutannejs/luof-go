@@ -15,7 +15,7 @@ import (
 var (
 	LOG_UID_ERR = &i18n.Message{
 		ID: "LOG_UID_ERR",
-		One: "error generating new log_uid",
+		Other: "error generating new log_uid",
 	}
 )
 

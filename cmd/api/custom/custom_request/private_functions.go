@@ -15,19 +15,19 @@ import (
 var (
 	JSON_BODY_ERR = &i18n.Message{
 		ID: "JSON_BODY_ERR",
-		One: "the request body could not be interpreted in JSON format",
+		Other: "the request body could not be interpreted in JSON format",
 	}
 	PARAMS_ERR = &i18n.Message{
 		ID: "PARAMS_ERR",
-		One: "the path params could not be converted in JSON format",
+		Other: "the path params could not be converted in JSON format",
 	}
 	VALIDATE_BODY_ERR = &i18n.Message{
 		ID: "VALIDATE_BODY_ERR",
-		One: "errors occurred during the validation of the request body",
+		Other: "errors occurred during the validation of the request body",
 	}
 	VALIDATE_PARAMS_ERR = &i18n.Message{
 		ID: "VALIDATE_PARAMS_ERR",
-		One: "errors occurred during the validation of the request parameters",
+		Other: "errors occurred during the validation of the request parameters",
 	}
 )
 

@@ -10,7 +10,7 @@ import (
 var (
 	UUID_ERROR_NEW = &i18n.Message{
 		ID: "UUID_ERROR_NEW",
-		One: "error generating new uuid",
+		Other: "error generating new uuid",
 	}
 )
 

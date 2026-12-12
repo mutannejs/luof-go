@@ -15,7 +15,7 @@ import (
 var (
 	AVAILABLE_ROUTES = &i18n.Message{
 		ID: "AVAILABLE_ROUTES",
-		One: "Available Routes"}
+		Other: "Available Routes"}
 )
 
 func GetApi(c echo.Context) error {

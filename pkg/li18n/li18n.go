@@ -13,7 +13,7 @@ func GetBundle() *i18n.Bundle {
 	bundle.RegisterUnmarshalFunc("toml", toml.Unmarshal)
 
 	var rootPath string = filepath.Join("..", "..", "locales")
-	bundle.LoadMessageFile(filepath.Join(rootPath, "es.toml"))
+	bundle.LoadMessageFile(filepath.Join(rootPath, "active.en.toml"))
 
 	return bundle
 }

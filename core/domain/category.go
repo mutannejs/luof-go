@@ -14,43 +14,43 @@ import (
 var (
 	ANCESTOR_NOT_BECOME_A_SUBCATEGORY = &i18n.Message{
 		ID: "ANCESTOR_NOT_BECOME_A_SUBCATEGORY",
-		One: "one ancestral category of another cannot become a subcategory of it",
+		Other: "one ancestral category of another cannot become a subcategory of it",
 	}
 	ARE_RELATED = &i18n.Message{
 		ID: "ARE_RELATED",
-		One: "both categories are already related",
+		Other: "both categories are already related",
 	}
 	CANNOT_BE_A_SUBCATEGORY_OF_ITSELF = &i18n.Message{
 		ID: "CANNOT_BE_A_SUBCATEGORY_OF_ITSELF",
-		One: "a category cannot be a subcategory of itself",
+		Other: "a category cannot be a subcategory of itself",
 	}
 	CATEGORY_ERROR_NEW = &i18n.Message{
 		ID: "CATEGORY_ERROR_NEW",
-		One: "error instantiate new category",
+		Other: "error instantiate new category",
 	}
 	CATEGORY_NOT_EXISTS = &i18n.Message{
 		ID: "CATEGORY_NOT_EXISTS",
-		One: "the searched category does not exist",
+		Other: "the searched category does not exist",
 	}
 	CHILD_NOT_EXISTS = &i18n.Message{
 		ID: "CHILD_NOT_EXISTS",
-		One: "the child category does not exist",
+		Other: "the child category does not exist",
 	}
 	FATHER_NOT_EXISTS = &i18n.Message{
 		ID: "FATHER_NOT_EXISTS",
-		One: "the father category does not exist",
+		Other: "the father category does not exist",
 	}
 	IS_SUBCATEGORY = &i18n.Message{
 		ID: "IS_SUBCATEGORY",
-		One: "the child is already subcategory of the father",
+		Other: "the child is already subcategory of the father",
 	}
 	HAS_SUBCATEGORIES = &i18n.Message{
 		ID: "HAS_SUBCATEGORIES",
-		One: "the category cannot be deleted because it has subcategories",
+		Other: "the category cannot be deleted because it has subcategories",
 	}
 	NOT_IS_SUBCATEGORY = &i18n.Message{
 		ID: "NOT_IS_SUBCATEGORY",
-		One: "the child is not subcategory of the father",
+		Other: "the child is not subcategory of the father",
 	}
 )
 

@@ -7,14 +7,14 @@ import (
 var (
 	ALREADY_BELONGS = &i18n.Message{
 		ID: "ALREADY_BELONGS",
-		One: "the link already belongs to the category",
+		Other: "the link already belongs to the category",
 	}
 	HAS_LINKS = &i18n.Message{
 		ID: "HAS_LINKS",
-		One: "the category cannot be deleted because it has links",
+		Other: "the category cannot be deleted because it has links",
 	}
 	NOT_BELONGS = &i18n.Message{
 		ID: "NOT_BELONGS",
-		One: "the link does not belong to the category",
+		Other: "the link does not belong to the category",
 	}
 )

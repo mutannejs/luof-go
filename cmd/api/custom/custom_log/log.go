@@ -17,35 +17,35 @@ import (
 var (
 	LOG_KEY_ERRORS = &i18n.Message{
 		ID: "LOG_KEY_ERRORS",
-		One: "errors",
+		Other: "errors",
 	}
 	LOG_KEY_JSON_BODY = &i18n.Message{
 		ID: "LOG_KEY_JSON_BODY",
-		One: "json_body",
+		Other: "json_body",
 	}
 	LOG_KEY_METHOD = &i18n.Message{
 		ID: "LOG_KEY_METHOD",
-		One: "method",
+		Other: "method",
 	}
 	LOG_KEY_PARAMS_PATH = &i18n.Message{
 		ID: "LOG_KEY_PARAMS_PATH",
-		One: "params_path",
+		Other: "params_path",
 	}
 	LOG_KEY_PATH = &i18n.Message{
 		ID: "LOG_KEY_PATH",
-		One: "path",
+		Other: "path",
 	}
 	LOG_KEY_STATUS_CODE = &i18n.Message{
 		ID: "LOG_KEY_STATUS_CODE",
-		One: "status_code",
+		Other: "status_code",
 	}
 	LOG_KEY_UID = &i18n.Message{
 		ID: "LOG_KEY_UID",
-		One: "log_uid",
+		Other: "log_uid",
 	}
 	UNKNOWN_ERROR = &i18n.Message{
 		ID: "UNKNOWN_ERROR",
-		One: "unknown error",
+		Other: "unknown error",
 	}
 )
 

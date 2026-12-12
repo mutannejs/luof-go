@@ -16,6 +16,8 @@
 - [X] Chamar li18n em todos lugares que estão utilizando textos mockados
 - [ ] Documentar
 
+##### Voltar erro ao cliente quando ocrrer panic
+
 #### Especificação
 
 - Criar especificação da API usando Swagger (ou outra ferramenta)

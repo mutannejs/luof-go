@@ -14,11 +14,11 @@ import (
 var (
 	LINK_ERROR_NEW = &i18n.Message{
 		ID: "LINK_ERROR_NEW",
-		One: "error instantiate new link",
+		Other: "error instantiate new link",
 	}
 	LINK_NOT_EXISTS = &i18n.Message{
 		ID: "LINK_NOT_EXISTS",
-		One: "the searched link does not exist",
+		Other: "the searched link does not exist",
 	}
 )
 
