@@ -23,7 +23,7 @@ type Context struct {
 	echo.Context
 	Repositories repository.Repositories
 	Log custom_log.CLog
-	I18nBundle *i18n.Bundle
+	Localizer *i18n.Localizer
 }
 
 func (cc *Context) Init() *custom_request.CRequest {
@@ -53,11 +53,7 @@ func (cc *Context) LogRoute() error {
 }
 
 func (cc *Context) initLog() error {
-	lang := cc.FormValue("lang")
-	accept := cc.Request().Header.Get("Accept-Language")
-	localizer := i18n.NewLocalizer(cc.I18nBundle, lang, accept)
-
-	cc.Log = custom_log.CLog{Localizer: localizer}
+	cc.Log = custom_log.CLog{Localizer: cc.Localizer}
 
 	var uid uuid.UUID
 	var i18nErr *i18n.Message

@@ -14,10 +14,14 @@ func contextMiddleware(
 ) echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
+			lang := c.FormValue("lang")
+			accept := c.Request().Header.Get("Accept-Language")
+			localizer := i18n.NewLocalizer(bundle, lang, accept)
+
 			cc := &custom.Context{
 				Context: c,
 				Repositories: repositories,
-				I18nBundle: bundle}
+				Localizer: localizer}
 			return next(cc)
 		}
 	}

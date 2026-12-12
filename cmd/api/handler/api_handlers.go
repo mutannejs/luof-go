@@ -9,6 +9,13 @@ import (
 	"github.com/mutannejs/luof-go/cmd/api/custom"
 
 	"github.com/labstack/echo/v4"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
+)
+
+var (
+	AVAILABLE_ROUTES = &i18n.Message{
+		ID: "AVAILABLE_ROUTES",
+		One: "Available Routes"}
 )
 
 func GetApi(c echo.Context) error {
@@ -21,7 +28,12 @@ func GetApi(c echo.Context) error {
 	var orderedRoutes = cc.Echo().Routes()
 	slices.SortFunc(orderedRoutes, cmpRoutesByPath)
 
-	var respStr strings.Builder; respStr.WriteString("Available Routes:\n\n")
+	var availableRoutes = cc.Localizer.MustLocalizeMessage(AVAILABLE_ROUTES)
+
+	var respStr strings.Builder
+	respStr.WriteString(availableRoutes)
+	respStr.WriteString(":\n\n")
+
 	for _, route := range orderedRoutes {
 		respStr.WriteString(route.Method)
 		respStr.WriteString("\t")

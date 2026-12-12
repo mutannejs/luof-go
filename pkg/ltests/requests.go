@@ -1,10 +1,10 @@
 package ltests
 
 import (
-	"encoding/json"
-	"strings"
+	// "encoding/json"
+	// "strings"
 
-	"github.com/mutannejs/luof-go/pkg/lerror"
+	// "github.com/mutannejs/luof-go/pkg/lerror"
 
 	"github.com/go-resty/resty/v2"
 )
@@ -82,50 +82,50 @@ func GetDelete(c *resty.Client, urlBase string) DeleteFuncType {
 	}
 }
 
-func GetFirstErrorKeys(res []byte) (keys []string) {
-	var errors []lerror.MsgErrors
+// func GetFirstErrorKeys(res []byte) (keys []string) {
+// 	var errors []lerror.MsgErrors
 
-	if err := json.Unmarshal(res, &errors); err != nil {
-		return nil
-	}
+// 	if err := json.Unmarshal(res, &errors); err != nil {
+// 		return nil
+// 	}
 
-	errs := errors[0].GetErrors()
-	for _, err := range errs {
-		key, _, found := strings.Cut(err, ":")
-		if found {
-			keys = append(keys, key)
-		}
-	}
+// 	errs := errors[0].GetErrors()
+// 	for _, err := range errs {
+// 		key, _, found := strings.Cut(err, ":")
+// 		if found {
+// 			keys = append(keys, key)
+// 		}
+// 	}
 
-	return
-}
+// 	return
+// }
 
-func DeleteKeyInByteSlice(value []byte, key string) []byte {
-	var valueMap map[string]string
+// func DeleteKeyInByteSlice(value []byte, key string) []byte {
+// 	var valueMap map[string]string
 
-	json.Unmarshal(value, &valueMap)
-	delete(valueMap, key)
+// 	json.Unmarshal(value, &valueMap)
+// 	delete(valueMap, key)
 
-	valueByteSlice, _ := json.Marshal(valueMap)
+// 	valueByteSlice, _ := json.Marshal(valueMap)
 
-	return valueByteSlice
-}
+// 	return valueByteSlice
+// }
 
-func GetResponseMessage(message string) (expectedJson []byte) {
-	expectedJson, _ = json.Marshal(
-		[]lerror.MsgErrors{
-			{
-				Message: message,
-				Errors: make([]string, 0),
-			},
-		})
-	return
-}
+// func GetResponseMessage(message string) (expectedJson []byte) {
+// 	expectedJson, _ = json.Marshal(
+// 		[]lerror.MsgErrors{
+// 			{
+// 				Message: message,
+// 				Errors: make([]string, 0),
+// 			},
+// 		})
+// 	return
+// }
 
-func TrimResponse(mes, resp []byte) (string, string) {
-	return strings.TrimSpace(string(mes)), strings.TrimSpace(string(resp))
-}
+// func TrimResponse(mes, resp []byte) (string, string) {
+// 	return strings.TrimSpace(string(mes)), strings.TrimSpace(string(resp))
+// }
 
-func GetMsgError(vErr *lerror.ValueError) string {
-	return vErr.GetErrors()[0].GetMessage()
-}
+// func GetMsgError(vErr *lerror.ValueError) string {
+// 	return vErr.GetErrors()[0].GetMessage()
+// }
