@@ -63,7 +63,9 @@ func (cr *CRequest) RequestOperations(
 	cr.log.LogRequest(params, body, cr.method, cr.resolvedPath, vErr)
 
 	if vErr != nil {
-		return echo.NewHTTPError(http.StatusBadRequest, vErr.GetErrors())
+		return echo.NewHTTPError(
+			http.StatusBadRequest,
+			vErr.GetTranslatedErrors(cr.log.Localizer))
 	}
 
 	return nil
