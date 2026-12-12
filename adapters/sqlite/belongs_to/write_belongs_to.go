@@ -13,7 +13,7 @@ func (btr *BelongsTo) Create(
 	categoryUid uuid.UUID,
 	insertedAt time.Time,
 	isMain bool,
-) (lerror.ValueError) {
+) (*lerror.ValueError) {
 	var _, err = btr.DB.Exec(
 		`
 			INSERT INTO belongs_to (
@@ -36,7 +36,7 @@ func (btr *BelongsTo) Create(
 func (btr *BelongsTo) Delete(
 	linkUid uuid.UUID,
 	categoryUid uuid.UUID,
-) (lerror.ValueError) {
+) (*lerror.ValueError) {
 	var _, err = btr.DB.Exec(
 		`
 			DELETE FROM belongs_to WHERE uid_link = ? AND uid_category = ?
@@ -49,7 +49,7 @@ func (btr *BelongsTo) Delete(
 
 func (btr *BelongsTo) SetHasNoMainCategory(
 	linkUid uuid.UUID,
-) (lerror.ValueError) {
+) (*lerror.ValueError) {
 	var _, err = btr.DB.Exec(
 		`
 			UPDATE belongs_to
@@ -65,7 +65,7 @@ func (btr *BelongsTo) Update(
 	linkUid uuid.UUID,
 	categoryUid uuid.UUID,
 	isMain bool,
-) (lerror.ValueError) {
+) (*lerror.ValueError) {
 	var _, err = btr.DB.Exec(
 		`
 			UPDATE belongs_to

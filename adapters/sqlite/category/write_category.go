@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func (cr *Category) Create(l domain.Category) (lerror.ValueError) {
+func (cr *Category) Create(l domain.Category) (*lerror.ValueError) {
 	var _, err = cr.DB.Exec(
 		`
 			INSERT INTO category (
@@ -33,7 +33,7 @@ func (cr *Category) Create(l domain.Category) (lerror.ValueError) {
 	return lerror.GetInternal(err)
 }
 
-func (cr *Category) Delete(uid uuid.UUID) (lerror.ValueError) {
+func (cr *Category) Delete(uid uuid.UUID) (*lerror.ValueError) {
 	var _, err = cr.DB.Exec(
 		`DELETE FROM category WHERE uid_category = ?`,
 		uid)
@@ -43,7 +43,7 @@ func (cr *Category) Delete(uid uuid.UUID) (lerror.ValueError) {
 
 func (cr *Category) DeleteSubcategory(
 	childUid uuid.UUID,
-) (lerror.ValueError) {
+) (*lerror.ValueError) {
 	var _, err = cr.DB.Exec(
 		`
 			UPDATE category
@@ -59,7 +59,7 @@ func (cr *Category) InsertSubcategory(
 	fatherUid uuid.UUID,
 	childUid uuid.UUID,
 	updatedAt time.Time,
-) (lerror.ValueError) {
+) (*lerror.ValueError) {
 	var _, err = cr.DB.Exec(
 		`
 			UPDATE category
@@ -77,7 +77,7 @@ func (cr *Category) InsertSubcategory(
 func (cr *Category) Update(
 	uid uuid.UUID,
 	l domain.Category,
-) (lerror.ValueError) {
+) (*lerror.ValueError) {
 	var _, err = cr.DB.Exec(
 		`
 			UPDATE category

@@ -7,7 +7,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func (lr *Link) Create(l domain.Link) (lerror.ValueError) {
+func (lr *Link) Create(l domain.Link) (*lerror.ValueError) {
 	var _, err = lr.DB.Exec(
 		`
 			INSERT INTO link (
@@ -33,7 +33,7 @@ func (lr *Link) Create(l domain.Link) (lerror.ValueError) {
 	return lerror.GetInternal(err)
 }
 
-func (lr *Link) Delete(uid uuid.UUID) (lerror.ValueError) {
+func (lr *Link) Delete(uid uuid.UUID) (*lerror.ValueError) {
 	var _, err = lr.DB.Exec(
 		`DELETE FROM link WHERE uid_link = ?`,
 		uid)
@@ -41,7 +41,7 @@ func (lr *Link) Delete(uid uuid.UUID) (lerror.ValueError) {
 	return lerror.GetInternal(err)
 }
 
-func (lr *Link) Update(uid uuid.UUID, l domain.Link) (lerror.ValueError) {
+func (lr *Link) Update(uid uuid.UUID, l domain.Link) (*lerror.ValueError) {
 	var _, err = lr.DB.Exec(
 		`
 			UPDATE link
