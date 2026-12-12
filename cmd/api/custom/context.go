@@ -53,7 +53,11 @@ func (cc *Context) LogRoute() error {
 }
 
 func (cc *Context) initLog() error {
-	cc.Log = custom_log.CLog{}
+	lang := cc.FormValue("lang")
+	accept := cc.Request().Header.Get("Accept-Language")
+	localizer := i18n.NewLocalizer(cc.I18nBundle, lang, accept)
+
+	cc.Log = custom_log.CLog{Localizer: localizer}
 
 	var uid uuid.UUID
 	var i18nErr *i18n.Message

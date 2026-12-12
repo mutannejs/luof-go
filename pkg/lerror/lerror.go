@@ -5,8 +5,8 @@ import (
 )
 
 type MsgErrors struct {
-	Message *li18n.Message `json:"message"`
-	Errors []*li18n.Message `json:"errors"`
+	Message *li18n.Message
+	Errors []*li18n.Message
 }
 
 func (m *MsgErrors) GetMessage() *li18n.Message {

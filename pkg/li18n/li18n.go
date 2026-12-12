@@ -8,7 +8,7 @@ import (
 	"golang.org/x/text/language"
 )
 
-func GetBundle () *i18n.Bundle {
+func GetBundle() *i18n.Bundle {
 	bundle := i18n.NewBundle(language.English)
 	bundle.RegisterUnmarshalFunc("toml", toml.Unmarshal)
 
@@ -16,4 +16,14 @@ func GetBundle () *i18n.Bundle {
 	bundle.LoadMessageFile(filepath.Join(rootPath, "es.toml"))
 
 	return bundle
+}
+
+func TranslateI18nMsg(l *i18n.Localizer, i18nMsg *i18n.Message) string {
+	var msg, err = l.LocalizeMessage(i18nMsg)
+
+	if err != nil {
+		return i18nMsg.ID
+	}
+
+	return msg
 }

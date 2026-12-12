@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/mutannejs/luof-go/pkg/lerror"
+	"github.com/mutannejs/luof-go/pkg/li18n"
 
 	"github.com/labstack/echo/v4"
 	"github.com/nicksnyder/go-i18n/v2/i18n"
@@ -54,6 +55,11 @@ var (
  */
 type CLog struct {
 	logUid string
+	Localizer *i18n.Localizer
+}
+
+func (l *CLog) translate(msg *i18n.Message) string {
+	return li18n.TranslateI18nMsg(l.Localizer, msg)
 }
 
 /**
@@ -68,7 +74,7 @@ func (l *CLog) SetUid(logUid string) {
  * armazenado na estrutura
  */
 func (l *CLog) ErrLog() *zerolog.Event {
-	return log.Error().Str(LOG_KEY_UID, l.logUid)
+	return log.Error().Str(l.translate(LOG_KEY_UID), l.logUid)
 }
 
 /**
@@ -76,7 +82,7 @@ func (l *CLog) ErrLog() *zerolog.Event {
  * armazenado na estrutura
  */
 func (l *CLog) InfoLog() *zerolog.Event {
-	return log.Info().Str(LOG_KEY_UID, l.logUid)
+	return log.Info().Str(l.translate(LOG_KEY_UID), l.logUid)
 }
 
 /**
@@ -85,14 +91,17 @@ func (l *CLog) InfoLog() *zerolog.Event {
  */
 func (l *CLog) ReturnInternalErr(err error) error {
 	if err == nil {
-		err = errors.New(UNKNOWN_ERROR)
+		err = errors.New(l.translate(UNKNOWN_ERROR))
 	}
 
 	l.ErrLog().
-		Int(LOG_KEY_STATUS_CODE, http.StatusInternalServerError).
+		Int(
+			l.translate(LOG_KEY_STATUS_CODE),
+			http.StatusInternalServerError).
 		Err(err).
 		Send()
-	return echo.NewHTTPError(http.StatusInternalServerError, err)
+
+		return echo.NewHTTPError(http.StatusInternalServerError, err)
 }
 
 /**
@@ -104,14 +113,21 @@ func (l *CLog) ReturnErr(vErr *lerror.ValueError) error {
 		return l.ReturnInternalErr(nil)
 	}
 
-	errorsByteSlice, err := json.Marshal(vErr.GetErrors())
+	errorsByteSlice, err := json.Marshal(vErr.GetTranslatedErrors(l.Localizer))
 	if err != nil {
 		return l.ReturnInternalErr(err)
 	}
 
+	var logKeyStatus = li18n.TranslateI18nMsg(
+		l.Localizer,
+		LOG_KEY_STATUS_CODE)
+	var logKeyErrors = li18n.TranslateI18nMsg(
+		l.Localizer,
+		LOG_KEY_ERRORS)
+
 	l.ErrLog().
-		Int(LOG_KEY_STATUS_CODE, vErr.GetCode()).
-		RawJSON(LOG_KEY_ERRORS, errorsByteSlice).
+		Int(logKeyStatus, vErr.GetCode()).
+		RawJSON(logKeyErrors, errorsByteSlice).
 		Send()
 
 		return echo.NewHTTPError(vErr.GetCode(), vErr.GetErrors())
@@ -122,8 +138,8 @@ func (l *CLog) ReturnErr(vErr *lerror.ValueError) error {
  */
 func (l *CLog) LogRoute(method, resolvedPath string) {
 	l.InfoLog().
-		Str(LOG_KEY_METHOD, method).
-		Str(LOG_KEY_PATH, resolvedPath).
+		Str(l.translate(LOG_KEY_METHOD), method).
+		Str(l.translate(LOG_KEY_PATH), resolvedPath).
 		Send()
 }
 
@@ -147,15 +163,19 @@ func (l *CLog) LogRequest(
 	}
 
 	logReq = logReq.
-		Str(LOG_KEY_METHOD, method).
-		Str(LOG_KEY_PATH, resolvedPath)
+		Str(l.translate(LOG_KEY_METHOD), method).
+		Str(l.translate(LOG_KEY_PATH), resolvedPath)
 
 	if len(bodyByteSlice) != 0 {
-		logReq = logReq.RawJSON(LOG_KEY_JSON_BODY, bodyByteSlice)
+		logReq = logReq.RawJSON(
+			l.translate(LOG_KEY_JSON_BODY),
+			bodyByteSlice)
 	}
 
 	if len(paramsByteSlice) != 0 {
-		logReq = logReq.RawJSON(LOG_KEY_PARAMS_PATH, paramsByteSlice)
+		logReq = logReq.RawJSON(
+			l.translate(LOG_KEY_PARAMS_PATH),
+			paramsByteSlice)
 	}
 
 	if vErr != nil {
@@ -166,8 +186,8 @@ func (l *CLog) LogRequest(
 		}
 
 		logReq.
-			RawJSON(LOG_KEY_ERRORS, errorsByteSlice).
-			Int(LOG_KEY_STATUS_CODE, http.StatusBadRequest).
+			RawJSON(l.translate(LOG_KEY_ERRORS), errorsByteSlice).
+			Int(l.translate(LOG_KEY_STATUS_CODE), http.StatusBadRequest).
 			Send()
 	} else {
 		logReq.Send()
