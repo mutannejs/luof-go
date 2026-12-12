@@ -54,10 +54,10 @@ func (cr *CRequest) RequestOperations(
 	var vErr *lerror.ValueError
 	var params, body []byte
 
-	params = cr.getEncodedParams(values, validations, vErr)
+	params, vErr = cr.getEncodedParams(values, validations)
 
 	if vErr == nil {
-		body = cr.getEncodedJsonBody(values, validations, vErr)
+		body, vErr = cr.getEncodedJsonBody(values, validations)
 	}
 
 	cr.log.LogRequest(params, body, cr.method, cr.resolvedPath, vErr)

@@ -41,9 +41,9 @@ var (
 func (cr *CRequest) getEncodedJsonBody(
 	values RequestValues, 
 	validations RequestValidations,
-	vErr *lerror.ValueError,
 ) (
 	encodedBody []byte,
+	vErr *lerror.ValueError,
 ) {
 	if values.JsonBody == nil {
 		return
@@ -55,12 +55,12 @@ func (cr *CRequest) getEncodedJsonBody(
 	encodedBody, encodedBodyErr := json.Marshal(bodyMap)
 
 	if bodyErr != nil || encodedBodyErr != nil {
+		vErr = &lerror.ValueError{}
 		vErr.AppendErr(li18n.NewI18nMessage(JSON_BODY_ERR))
 	} else if validations.JsonBody != nil {
 		parseErrs := validations.JsonBody.Parse(bodyMap, values.JsonBody)
-		cr.setValidateErr(
+		vErr = cr.setValidateErr(
 			parseErrs,
-			vErr,
 			li18n.NewI18nMessage(VALIDATE_BODY_ERR))
 	}
 
@@ -77,9 +77,9 @@ func (cr *CRequest) getEncodedJsonBody(
 func (cr *CRequest) getEncodedParams(
 	values RequestValues, 
 	validations RequestValidations,
-	vErr *lerror.ValueError,
 ) (
 	encodedParams []byte,
+	vErr *lerror.ValueError,
 ) {
 	if values.Params == nil {
 		return
@@ -89,12 +89,12 @@ func (cr *CRequest) getEncodedParams(
 	encodedParams, encodedParamsErr := json.Marshal(paramsMap)
 
 	if encodedParamsErr != nil {
+		vErr = &lerror.ValueError{}
 		vErr.AppendErr(li18n.NewI18nMessage(PARAMS_ERR))
 	} else if validations.Params != nil {
 		parseErrs := validations.Params.Parse(paramsMap, values.Params)
-		cr.setValidateErr(
+		vErr = cr.setValidateErr(
 			parseErrs,
-			vErr,
 			li18n.NewI18nMessage(VALIDATE_PARAMS_ERR))
 	}
 
@@ -122,9 +122,8 @@ func (cr *CRequest) getPathParams() map[string]any {
 // em um novo MsgErrors em vErr, setando sua mensagem com "msgError"
 func (cr * CRequest) setValidateErr(
 	parseErrs zog.ZogIssueList,
-	vErr *lerror.ValueError,
 	msgError *li18n.Message,
-) {
+) (vErr *lerror.ValueError) {
 	if parseErrs == nil {
 		return
 	}
@@ -136,5 +135,7 @@ func (cr * CRequest) setValidateErr(
 			errors.New(strings.Join(issue.Path, ".") + ": " + issue.Message))
 	}
 
+	vErr = &lerror.ValueError{}
 	vErr.AppendErr(msgError, errs...)
+	return
 }

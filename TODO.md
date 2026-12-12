@@ -12,7 +12,7 @@
 
 - [X] Baixar `github.com/nicksnyder/go-i18n`
 - [X] Criar li18n
-- [ ] Separar arquivos de tradução em diretório separado
+- [X] Separar arquivos de tradução em diretório separado
 - [X] Chamar li18n em todos lugares que estão utilizando textos mockados
 - [ ] Documentar
 
