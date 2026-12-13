@@ -88,7 +88,7 @@ func main() {
 	} else {
 		log.Info().Msg(
 			logLocalizer.MustLocalizeMessage(ENV_LOADED_SUCCESSFULLY) +
-			"'" + env["ENV"] + "'")
+			" '" + env["ENV"] + "'")
 	}
 
 	repoSettings, err = adapters.GetRepositorySettings(env)

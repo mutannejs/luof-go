@@ -30,6 +30,34 @@ other = "a categoria buscada não existe"
 hash = "sha1-5c338ec43102ad50a2e50dcc6bf29bf9775d5fa3"
 other = "a categoria filha não existe"
 
+[DB_LOADED_SUCCESSFULLY]
+hash = "sha1-b1d23209a35c2703d5f74fb77f1b1bb0dc44e8e7"
+other = "db carregou com sucesso"
+
+[ENV_LOADED_SUCCESSFULLY]
+hash = "sha1-ff776873a53a4941a7f1356ac3d6b5d5174f6523"
+other = "env carregou com sucesso em"
+
+[ERROR_LOADING_DB]
+hash = "sha1-7bb909dd058a453c5b3e679bec37fec0278cae70"
+other = "erro carregando db"
+
+[ERROR_LOADING_ENV]
+hash = "sha1-d16a19a0df0607658ea6eced853fed20cad61c4c"
+other = "erro carregando env"
+
+[ERROR_LOADING_REPOSITORY]
+hash = "sha1-338c07587d0690ca00fcf20cb6b44bbd56d311ca"
+other = "erro carregando repositórios"
+
+[ERROR_RUNNING_MIGRATIONS]
+hash = "sha1-0456c7301d0df529b07f6c23494fb74e38f7181c"
+other = "erro executando migrations"
+
+[ERROR_START_SERVER_API]
+hash = "sha1-e3c155176529ff434aa9d31f32930ded6941e383"
+other = "erro iniciando o servidor da api"
+
 [FATHER_NOT_EXISTS]
 hash = "sha1-7e4086ea6ac6cde92b774ec119203e8f5476da84"
 other = "a categoria pai não existe"
@@ -90,6 +118,10 @@ other = "log_uid"
 hash = "sha1-53adcd1a7268b7ae0ecd4fa832bbe241f5f7b34e"
 other = "erro gerando novo log_uid"
 
+[MIGRATIONS_COMPLETED_SUCCESSFULLY]
+hash = "sha1-96ce866c6b8829c9086e2552b27ed6d486a2301f"
+other = "migrations completadas com sucesso"
+
 [NOT_BELONGS]
 hash = "sha1-999aea7bddabc340fc612d1e94ab30913018c653"
 other = "o link não pertence à categoria"
@@ -101,6 +133,14 @@ other = "a filha não é subcategoria da categoria pai"
 [PARAMS_ERR]
 hash = "sha1-acfa010dc23213165e33752d3667fdde28e78dca"
 other = "os parâmetros da requisição não puderam ser convertidos em formato JSON"
+
+[REPOSITORY_LOADED_SUCCESSFULLY]
+hash = "sha1-afbc32d30ed5c9bf4c0575fbb1e619632f5ad022"
+other = "repositórios carregaram com sucesso"
+
+[RUNNING_MIGRATIONS]
+hash = "sha1-9a399122661e3921f7a0a1ba96ea7d6075830952"
+other = "executando migrations..."
 
 [UNKNOWN_ERROR]
 hash = "sha1-af6321ca7a8b8d025769a1d8bc508d6c21f44e08"
