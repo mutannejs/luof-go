@@ -1,6 +1,7 @@
 package li18n
 
 import (
+	"fmt"
 	"path/filepath"
 
 	"github.com/BurntSushi/toml"
@@ -8,14 +9,20 @@ import (
 	"golang.org/x/text/language"
 )
 
-var AVAILABLE_LANGUAGES = []string{"en"}
+var AVAILABLE_LANGUAGES = []string{"en", "pt-BR"}
 
 func GetBundle() *i18n.Bundle {
 	bundle := i18n.NewBundle(language.English)
 	bundle.RegisterUnmarshalFunc("toml", toml.Unmarshal)
 
-	var rootPath string = filepath.Join("..", "..", "locales")
-	bundle.LoadMessageFile(filepath.Join(rootPath, "active.en.toml"))
+	var rootPath string = filepath.Join("locales")
+
+	for _, lang := range AVAILABLE_LANGUAGES {
+		_, err := bundle.LoadMessageFile(filepath.Join(rootPath, "active." + lang + ".toml"))
+		if err != nil {
+			fmt.Println(err)
+		}
+	}
 
 	return bundle
 }

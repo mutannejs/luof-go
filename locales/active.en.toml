@@ -1,89 +1,30 @@
-[ALREADY_BELONGS]
-one = "the link already belongs to the category"
-
-[ANCESTOR_NOT_BECOME_A_SUBCATEGORY]
-one = "one ancestral category of another cannot become a subcategory of it"
-
-[ARE_RELATED]
-one = "both categories are already related"
-
-[AVAILABLE_ROUTES]
-one = "Available Routes"
-
-[CANNOT_BE_A_SUBCATEGORY_OF_ITSELF]
-one = "a category cannot be a subcategory of itself"
-
-[CATEGORY_ERROR_NEW]
-one = "error instantiate new category"
-
-[CATEGORY_NOT_EXISTS]
-one = "the searched category does not exist"
-
-[CHILD_NOT_EXISTS]
-one = "the child category does not exist"
-
-[FATHER_NOT_EXISTS]
-one = "the father category does not exist"
-
-[HAS_LINKS]
-one = "the category cannot be deleted because it has links"
-
-[HAS_SUBCATEGORIES]
-one = "the category cannot be deleted because it has subcategories"
-
-[IS_SUBCATEGORY]
-one = "the child is already subcategory of the father"
-
-[JSON_BODY_ERR]
-one = "the request body could not be interpreted in JSON format"
-
-[LINK_ERROR_NEW]
-one = "error instantiate new link"
-
-[LINK_NOT_EXISTS]
-one = "the searched link does not exist"
-
-[LOG_KEY_ERRORS]
-one = "errors"
-
-[LOG_KEY_JSON_BODY]
-one = "json_body"
-
-[LOG_KEY_METHOD]
-one = "method"
-
-[LOG_KEY_PARAMS_PATH]
-one = "params_path"
-
-[LOG_KEY_PATH]
-one = "path"
-
-[LOG_KEY_STATUS_CODE]
-one = "status_code"
-
-[LOG_KEY_UID]
-one = "log_uid"
-
-[LOG_UID_ERR]
-one = "error generating new log_uid"
-
-[NOT_BELONGS]
-one = "the link does not belong to the category"
-
-[NOT_IS_SUBCATEGORY]
-one = "the child is not subcategory of the father"
-
-[PARAMS_ERR]
-one = "the path params could not be converted in JSON format"
-
-[UNKNOWN_ERROR]
-one = "unknown error"
-
-[UUID_ERROR_NEW]
-one = "error generating new uuid"
-
-[VALIDATE_BODY_ERR]
-one = "errors occurred during the validation of the request body"
-
-[VALIDATE_PARAMS_ERR]
-one = "errors occurred during the validation of the request parameters"
+ALREADY_BELONGS = "the link already belongs to the category"
+ANCESTOR_NOT_BECOME_A_SUBCATEGORY = "one ancestral category of another cannot become a subcategory of it"
+ARE_RELATED = "both categories are already related"
+AVAILABLE_ROUTES = "Available Routes"
+CANNOT_BE_A_SUBCATEGORY_OF_ITSELF = "a category cannot be a subcategory of itself"
+CATEGORY_ERROR_NEW = "error instantiate new category"
+CATEGORY_NOT_EXISTS = "the searched category does not exist"
+CHILD_NOT_EXISTS = "the child category does not exist"
+FATHER_NOT_EXISTS = "the father category does not exist"
+HAS_LINKS = "the category cannot be deleted because it has links"
+HAS_SUBCATEGORIES = "the category cannot be deleted because it has subcategories"
+IS_SUBCATEGORY = "the child is already subcategory of the father"
+JSON_BODY_ERR = "the request body could not be interpreted in JSON format"
+LINK_ERROR_NEW = "error instantiate new link"
+LINK_NOT_EXISTS = "the searched link does not exist"
+LOG_KEY_ERRORS = "errors"
+LOG_KEY_JSON_BODY = "json_body"
+LOG_KEY_METHOD = "method"
+LOG_KEY_PARAMS_PATH = "params_path"
+LOG_KEY_PATH = "path"
+LOG_KEY_STATUS_CODE = "status_code"
+LOG_KEY_UID = "log_uid"
+LOG_UID_ERR = "error generating new log_uid"
+NOT_BELONGS = "the link does not belong to the category"
+NOT_IS_SUBCATEGORY = "the child is not subcategory of the father"
+PARAMS_ERR = "the path params could not be converted in JSON format"
+UNKNOWN_ERROR = "unknown error"
+UUID_ERROR_NEW = "error generating new uuid"
+VALIDATE_BODY_ERR = "errors occurred during the validation of the request body"
+VALIDATE_PARAMS_ERR = "errors occurred during the validation of the request parameters"

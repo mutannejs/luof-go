@@ -14,7 +14,7 @@
 - [X] Criar li18n
 - [X] Separar arquivos de tradução em diretório separado
 - [X] Chamar li18n em todos lugares que estão utilizando textos mockados
-- [ ] Log deve considerar tradução definida em env
+- [X] Log deve considerar tradução definida em env
 - [ ] api/main deve ter tradução
 - [ ] Documentar
 
@@ -22,6 +22,7 @@
 
 - [ ] Voltar erro ao cliente quando ocorrer panic
 - [ ] Todos caminhos calculados pelo projeto não devem depender de git
+- [ ] Possibilidade de criar arquivos envs para cada ambiente
 
 #### Especificação
 

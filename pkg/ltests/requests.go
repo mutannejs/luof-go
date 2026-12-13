@@ -82,7 +82,7 @@ func GetDelete(c *resty.Client, urlBase string) DeleteFuncType {
 	}
 }
 
-func GetFirstErrorKeys(res []byte) (keys []string) {
+func GetFirstErrorKeys(res []byte) []string {
 	var errors []TranslatedMsgErrors
 
 	if err := json.Unmarshal(res, &errors); err != nil {
@@ -90,14 +90,17 @@ func GetFirstErrorKeys(res []byte) (keys []string) {
 	}
 
 	errs := errors[0].GetErrors()
-	for _, err := range errs {
+
+	var keys = make([]string, len(errs))
+
+	for i, err := range errs {
 		key, _, found := strings.Cut(err, ":")
 		if found {
-			keys = append(keys, key)
+			keys[i] = key
 		}
 	}
 
-	return
+	return keys
 }
 
 func DeleteKeyInByteSlice(value []byte, key string) []byte {

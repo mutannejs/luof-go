@@ -1,0 +1,119 @@
+[ALREADY_BELONGS]
+hash = "sha1-19dddc4140adc29dd5668e9279fe9409855cfef7"
+other = "o link já pertence à categoria"
+
+[ANCESTOR_NOT_BECOME_A_SUBCATEGORY]
+hash = "sha1-1d900e7c89a532eb8c86994488b490fe349e8147"
+other = "uma categoria ancestral de outra categoria não pode se tornar subcategoria dela"
+
+[ARE_RELATED]
+hash = "sha1-52f9c4e440a3485a2516394489b4f3904f71031d"
+other = "ambas categorias já são relacionadas"
+
+[AVAILABLE_ROUTES]
+hash = "sha1-4889d0f0ea53bc2d2acf50a111086f82db0825b3"
+other = "rotas disponíveis"
+
+[CANNOT_BE_A_SUBCATEGORY_OF_ITSELF]
+hash = "sha1-d4833a4c9f09c5a67ce790ef05b2d20b5dd1d7b8"
+other = "uma categoria não pode se tornar subcategoria dela mesma"
+
+[CATEGORY_ERROR_NEW]
+hash = "sha1-fbe5e13e31c92487c0b2406f71fc6dddac0aba56"
+other = "erro instanciando nova categoria"
+
+[CATEGORY_NOT_EXISTS]
+hash = "sha1-0091ce9a1fe0647c51913929df423397790d3236"
+other = "a categoria buscada não existe"
+
+[CHILD_NOT_EXISTS]
+hash = "sha1-5c338ec43102ad50a2e50dcc6bf29bf9775d5fa3"
+other = "a categoria filha não existe"
+
+[FATHER_NOT_EXISTS]
+hash = "sha1-7e4086ea6ac6cde92b774ec119203e8f5476da84"
+other = "a categoria pai não existe"
+
+[HAS_LINKS]
+hash = "sha1-7bd97e0a48a74aca05fb02427aab417d89748935"
+other = "a categoria não pode ser deletada porque possui links"
+
+[HAS_SUBCATEGORIES]
+hash = "sha1-e732b96e0b24a9d0ce54b261d10d20e5785e05ac"
+other = "a categoria não pode ser deletada porque possui subcategorias"
+
+[IS_SUBCATEGORY]
+hash = "sha1-1309037ab3f13e67169a89a02ac7ef6c5ef3b1b9"
+other = "a filha já é subcategoria da categoria pai"
+
+[JSON_BODY_ERR]
+hash = "sha1-7fb2f9c87533447e4a9ffde468506283c6bea712"
+other = "o corpo da requisição não pode ser interpretada em formato JSON"
+
+[LINK_ERROR_NEW]
+hash = "sha1-3cc75d32b54321103fe1d68105e1c49c75f62977"
+other = "erro instanciando novo link"
+
+[LINK_NOT_EXISTS]
+hash = "sha1-31a6fd0192ca25c7d7fa525e47ae1361aa7c1b81"
+other = "o link buscado não existe"
+
+[LOG_KEY_ERRORS]
+hash = "sha1-570043596e41f9067d43fbff99f1acb348a090bf"
+other = "erros"
+
+[LOG_KEY_JSON_BODY]
+hash = "sha1-bbc8ede376aceb70e20c9739056daad7e639e3ab"
+other = "corpo_json"
+
+[LOG_KEY_METHOD]
+hash = "sha1-bfbaf8b2d1cdf92bf83857fe1748c0f68de03d47"
+other = "método"
+
+[LOG_KEY_PARAMS_PATH]
+hash = "sha1-985c4bbff888b4c735ba2c052021304787b07233"
+other = "parâmetros"
+
+[LOG_KEY_PATH]
+hash = "sha1-3150ecd5e0294534a81ae047ddac559de481d774"
+other = "caminho"
+
+[LOG_KEY_STATUS_CODE]
+hash = "sha1-e77743a7955e652aa7ebf4a7650d4adc48611b17"
+other = "código_de_status"
+
+[LOG_KEY_UID]
+hash = "sha1-9a3aa518c4f2a6177bc73997caf168a38b3fea1d"
+other = "log_uid"
+
+[LOG_UID_ERR]
+hash = "sha1-53adcd1a7268b7ae0ecd4fa832bbe241f5f7b34e"
+other = "erro gerando novo log_uid"
+
+[NOT_BELONGS]
+hash = "sha1-999aea7bddabc340fc612d1e94ab30913018c653"
+other = "o link não pertence à categoria"
+
+[NOT_IS_SUBCATEGORY]
+hash = "sha1-75ee5eaab9551311c343b3e8a30c0b8f06567251"
+other = "a filha não é subcategoria da categoria pai"
+
+[PARAMS_ERR]
+hash = "sha1-acfa010dc23213165e33752d3667fdde28e78dca"
+other = "os parâmetros da requisição não puderam ser convertidos em formato JSON"
+
+[UNKNOWN_ERROR]
+hash = "sha1-af6321ca7a8b8d025769a1d8bc508d6c21f44e08"
+other = "erro desconhecido"
+
+[UUID_ERROR_NEW]
+hash = "sha1-e5e2e03843ae07518684d59c2027c72d6f168087"
+other = "erro gerando novo uuid"
+
+[VALIDATE_BODY_ERR]
+hash = "sha1-f54948ae458863858fc3e5eab1a168f864107adb"
+other = "erros ocorreram durante a validação do corpo da requisição"
+
+[VALIDATE_PARAMS_ERR]
+hash = "sha1-65d524413fae62783126ab19d14d0bf3cea7bd23"
+other = "erros ocorreram durante a validação dos parâmetros da requisição"

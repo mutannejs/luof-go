@@ -13,25 +13,22 @@ type TranslatedMsgError struct {
 
 // Retorna m.Errors traduzidos.
 // Se a tradução de alguma mensagem falhar, retorna seu código
-func (v *ValueError) GetTranslatedErrors(
-	l *i18n.Localizer,
-) (translatedMsgErrs []TranslatedMsgError) {
-	for _, msgErr := range(v.errors) {
+func (v *ValueError) GetTranslatedErrors(l *i18n.Localizer) []TranslatedMsgError {
+	var translatedMsgErrs = make([]TranslatedMsgError, len(v.errors))
+
+	for i, msgErr := range v.errors {
 		var errs = make([]string, len(msgErr.Errors))
 
-		for _, li18nErr := range(msgErr.Errors) {
-			errs = append(errs, TranslateLi18nMsg(l, li18nErr))
+		for j, li18nErr := range msgErr.Errors {
+			errs[j] = TranslateLi18nMsg(l, li18nErr)
 		}
 
-		translatedMsgErrs = append(
-			translatedMsgErrs,
-			TranslatedMsgError{
-				TranslateLi18nMsg(l, msgErr.Message),
-				errs,
-			})
+		translatedMsgErrs[i] = TranslatedMsgError{
+			TranslateLi18nMsg(l, msgErr.Message),
+			errs}
 	}
 
-	return
+	return translatedMsgErrs
 }
 
 // Retorna a tradução de li18n.Message
