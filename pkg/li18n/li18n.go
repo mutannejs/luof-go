@@ -8,6 +8,8 @@ import (
 	"golang.org/x/text/language"
 )
 
+var AVAILABLE_LANGUAGES = []string{"en"}
+
 func GetBundle() *i18n.Bundle {
 	bundle := i18n.NewBundle(language.English)
 	bundle.RegisterUnmarshalFunc("toml", toml.Unmarshal)

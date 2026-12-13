@@ -24,14 +24,19 @@ const (
 
 func main() {
 	var (
+		bundle *i18n.Bundle
 		env map[string]string
 		err error
 		db *sql.DB
+		logLang string
 		repoSettings adapters.RepositorySettings
-		bundle *i18n.Bundle
 	)
 
 	env, err = lenv.Load()
+
+	bundle = li18n.GetBundle()
+	logLang = custom_log.GetLogLang(env)
+
 	custom_log.SetConfig(env)
 
 	if err != nil {
@@ -70,12 +75,11 @@ func main() {
 		log.Info().Msg("migrations completed successfully")
 	}
 
-	bundle = li18n.GetBundle()
-
 	if startServer(
 		env,
 		repoSettings.GetRepositories(db),
 		bundle,
+		logLang,
 	) != nil {
 		log.Error().Err(err).Msg("error start server api")
 	}
@@ -85,6 +89,7 @@ func startServer(
 	env map[string]string,
 	repositories repository.Repositories,
 	bundle *i18n.Bundle,
+	logLang string,
 ) error {
 	var address string
 
@@ -98,7 +103,7 @@ func startServer(
 
 	e.HideBanner = true
 
-	middleware.SetMiddleware(e, repositories, bundle)
+	middleware.SetMiddleware(e, repositories, bundle, logLang)
 	route.SetRootRoutes(e)
 
 	return e.Start(address)

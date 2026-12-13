@@ -11,16 +11,19 @@ import (
 func contextMiddleware(
 	repositories repository.Repositories,
 	bundle *i18n.Bundle,
+	logLang string,
 ) echo.MiddlewareFunc {
 	return func(next echo.HandlerFunc) echo.HandlerFunc {
 		return func(c echo.Context) error {
-			lang := c.FormValue("lang")
 			accept := c.Request().Header.Get("Accept-Language")
-			localizer := i18n.NewLocalizer(bundle, lang, accept)
+			localizer := i18n.NewLocalizer(bundle, accept)
+
+			logLocalizer := i18n.NewLocalizer(bundle, logLang)
 
 			cc := &custom.Context{
 				Context: c,
 				Repositories: repositories,
+				LogLocalizer: logLocalizer,
 				Localizer: localizer}
 			return next(cc)
 		}

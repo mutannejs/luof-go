@@ -3,12 +3,26 @@ package custom_log
 import (
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
+	"github.com/mutannejs/luof-go/pkg/li18n"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )
+
+const DEFAULT_LANG = "en"
+
+func GetLogLang(env map[string]string) string {
+	lang, ok := env["LANG"]
+
+	if !ok || !slices.Contains(li18n.AVAILABLE_LANGUAGES, lang) {
+		return DEFAULT_LANG
+	}
+
+	return lang
+}
 
 func SetConfig(env map[string]string) {
 	if env["ENV"] != "prod" {

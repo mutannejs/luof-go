@@ -24,6 +24,7 @@ type Context struct {
 	Repositories repository.Repositories
 	Log custom_log.CLog
 	Localizer *i18n.Localizer
+	LogLocalizer *i18n.Localizer
 }
 
 func (cc *Context) Init() *custom_request.CRequest {
@@ -53,7 +54,7 @@ func (cc *Context) LogRoute() error {
 }
 
 func (cc *Context) initLog() error {
-	cc.Log = custom_log.CLog{Localizer: cc.Localizer}
+	cc.Log = custom_log.CLog{Localizer: cc.LogLocalizer}
 
 	var uid uuid.UUID
 	var i18nErr *i18n.Message

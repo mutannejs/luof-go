@@ -15,6 +15,7 @@
 - [X] Separar arquivos de tradução em diretório separado
 - [X] Chamar li18n em todos lugares que estão utilizando textos mockados
 - [ ] Log deve considerar tradução definida em env
+- [ ] api/main deve ter tradução
 - [ ] Documentar
 
 ##### Gerais
