@@ -17,13 +17,13 @@
 - [X] Log deve considerar tradução definida em env
 - [X] api/main deve ter tradução
 - [ ] adapters deve ter tradução
-- [ ] Documentar
 
 ##### Gerais
 
 - [ ] Voltar erro ao cliente quando ocorrer panic
 - [ ] Todos caminhos calculados pelo projeto não devem depender de git
 - [ ] Possibilidade de criar arquivos envs para cada ambiente
+- [ ] Rever, documentar e corrigir hooks do git
 
 #### Especificação
 
@@ -37,6 +37,7 @@
 
 - Organização de arquivos
 - Tratamento de erro
+- Internacionalização
 
 #### Readme
 
@@ -45,6 +46,7 @@
 
 ##### Melhorar testes
 
+- [ ] Corrigir testes em custom_request
 - [ ] Criar script para facilitar a execução dos testes, permitindo auditoria mais ágil ao implementar novas funcionalidades
 - [ ] Deixar testes mais legíveis, criando métodos específicos para isso
 
