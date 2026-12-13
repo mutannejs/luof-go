@@ -53,9 +53,9 @@ func TestRemoveLinkFromCategory_NotExists(t *testing.T) {
 	err := rlfc.Execute(mockUidLink, mockUidCategory)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		notBelongs,
-		"Tentar remover um link de uma categoria, ambos não relacionados, deveria retornar erro contendo " + notBelongs)
+		ltests.GetMsgI18nError(err),
+		notBelongs.Other,
+		"Tentar remover um link de uma categoria, ambos não relacionados, deveria retornar erro contendo " + notBelongs.Other)
 }
 
 func TestRemoveLinkFromCategory_Exists(t *testing.T) {

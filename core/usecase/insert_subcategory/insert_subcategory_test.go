@@ -52,9 +52,9 @@ func TestInsertSubcategory_AncestorBecomeASubcategory(t *testing.T) {
 	err := is.Execute(alternativeMockUidCategory, mockUidCategory)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		isAncestor,
-		"Tentar inserir uma subcategoria em outra categoria, a primeira sendo ancestral da outra, deveria retornar erro contendo " + isAncestor)
+		ltests.GetMsgI18nError(err),
+		isAncestor.Other,
+		"Tentar inserir uma subcategoria em outra categoria, a primeira sendo ancestral da outra, deveria retornar erro contendo " + isAncestor.Other)
 }
 
 func TestInsertSubcategory_ChildNotExists(t *testing.T) {
@@ -92,9 +92,9 @@ func TestInsertSubcategory_ChildNotExists(t *testing.T) {
 	err := is.Execute(alternativeMockUidCategory, mockUidCategory)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		childNotExists,
-		"Tentar inserir uma subcategoria que não existe em uma categoria válida deveria retornar erro contendo " + childNotExists)
+		ltests.GetMsgI18nError(err),
+		childNotExists.Other,
+		"Tentar inserir uma subcategoria que não existe em uma categoria válida deveria retornar erro contendo " + childNotExists.Other)
 }
 
 func TestInsertSubcategory_Exists(t *testing.T) {
@@ -128,9 +128,9 @@ func TestInsertSubcategory_Exists(t *testing.T) {
 	err := is.Execute(alternativeMockUidCategory, mockUidCategory)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		isSubcategory,
-		"Tentar inserir uma subcategoria em outra categoria, ambas já relacionadas, deveria retornar erro contendo " + isSubcategory)
+		ltests.GetMsgI18nError(err),
+		isSubcategory.Other,
+		"Tentar inserir uma subcategoria em outra categoria, ambas já relacionadas, deveria retornar erro contendo " + isSubcategory.Other)
 }
 
 func TestInsertSubcategory_FatherNotExists(t *testing.T) {
@@ -168,9 +168,9 @@ func TestInsertSubcategory_FatherNotExists(t *testing.T) {
 	err := is.Execute(alternativeMockUidCategory, mockUidCategory)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		fatherNotExists,
-		"Tentar inserir uma subcategoria válida em uma categoria que não existe deveria retornar erro contendo " + fatherNotExists)
+		ltests.GetMsgI18nError(err),
+		fatherNotExists.Other,
+		"Tentar inserir uma subcategoria válida em uma categoria que não existe deveria retornar erro contendo " + fatherNotExists.Other)
 }
 
 func TestInsertSubcategory_NotExists(t *testing.T) {
@@ -239,7 +239,7 @@ func TestInsertSubcategory_SubcategoryOfItself(t *testing.T) {
 	err := is.Execute(mockUidCategory, mockUidCategory)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		isSameCategory,
-		"Tentar inserir uma subcategoria nela mesma deveria retornar erro contendo " + isSameCategory)
+		ltests.GetMsgI18nError(err),
+		isSameCategory.Other,
+		"Tentar inserir uma subcategoria nela mesma deveria retornar erro contendo " + isSameCategory.Other)
 }

@@ -37,9 +37,9 @@ func TestUpdateLink_NotExists(t *testing.T) {
 		exists,
 		"Não deveria ser possível atualizar um link que não existe")
 	assert.Equal(
-		ltests.GetMsgError(err),
-		linkNotExists,
-		"Tentar atualizar um link que não existe deveria retornar erro contendo " + linkNotExists)
+		ltests.GetMsgI18nError(err),
+		linkNotExists.Other,
+		"Tentar atualizar um link que não existe deveria retornar erro contendo " + linkNotExists.Other)
 }
 
 func TestUpdateLink_Exists(t *testing.T) {

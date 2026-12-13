@@ -37,9 +37,9 @@ func TestNew(t *testing.T) {
 			uid,
 			"A função New deveria retornar um uuid válido se nenhum erro ocorrer")
 	} else {
-		assert.EqualError(
-			UUID_ERROR_NEW,
-			err.Error(),
-			"O erro retornado por New deveria ser " + UUID_ERROR_NEW.Error())
+		assert.Equal(
+			UUID_ERROR_NEW.Other,
+			err.Other,
+			"O erro retornado por New deveria ser " + UUID_ERROR_NEW.Other)
 	}
 }

@@ -69,7 +69,7 @@ func TestRemoveSubcategory_NotExists(t *testing.T) {
 	err := is.Execute(alternativeMockUidCategory, mockUidCategory)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		notIsSubcategory,
-		"Tentar remover uma categoria de outra, sem que ela seja uma subcategoria direta desta, deveria retornar erro contendo " + notIsSubcategory)
+		ltests.GetMsgI18nError(err),
+		notIsSubcategory.Other,
+		"Tentar remover uma categoria de outra, sem que ela seja uma subcategoria direta desta, deveria retornar erro contendo " + notIsSubcategory.Other)
 }

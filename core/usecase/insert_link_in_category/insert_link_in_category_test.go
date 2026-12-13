@@ -60,9 +60,9 @@ func TestInsertLinkInCategory_CategoryNotExists(t *testing.T) {
 	err := ilic.Execute(mockUidLink, mockUidCategory, true)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		categoryNotExists,
-		"Tentar inserir um link em uma categoria que não existe deveria retornar erro contendo " + categoryNotExists)
+		ltests.GetMsgI18nError(err),
+		categoryNotExists.Other,
+		"Tentar inserir um link em uma categoria que não existe deveria retornar erro contendo " + categoryNotExists.Other)
 }
 
 func TestInsertLinkInCategory_Exists(t *testing.T) {
@@ -106,9 +106,9 @@ func TestInsertLinkInCategory_Exists(t *testing.T) {
 	err := ilic.Execute(mockUidLink, mockUidCategory, false)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		alreadyBelongs,
-		"Tentar inserir um link em uma categoria, ambos já relacionados, deveria retornar erro contendo " + alreadyBelongs)
+		ltests.GetMsgI18nError(err),
+		alreadyBelongs.Other,
+		"Tentar inserir um link em uma categoria, ambos já relacionados, deveria retornar erro contendo " + alreadyBelongs.Other)
 }
 
 func TestInsertLinkInCategory_LinkNotExists(t *testing.T) {
@@ -152,9 +152,9 @@ func TestInsertLinkInCategory_LinkNotExists(t *testing.T) {
 	err := ilic.Execute(mockUidLink, mockUidCategory, true)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		linkNotExists,
-		"Tentar inserir um link que não existe em uma categoria válida deveria retornar erro contendo " + linkNotExists)
+		ltests.GetMsgI18nError(err),
+		linkNotExists.Other,
+		"Tentar inserir um link que não existe em uma categoria válida deveria retornar erro contendo " + linkNotExists.Other)
 }
 
 func TestInsertLinkInCategory_NotExists(t *testing.T) {

@@ -31,9 +31,9 @@ func TestGetSubcategories_CategoryNotExists(t *testing.T) {
 		subcategories,
 		"Deveria ser retornado zero para um uid que não pertence a nenhuma categoria existente")
 	assert.Equal(
-		ltests.GetMsgError(err),
-		categoryNotExists,
-		"Buscar uma categoria que não existe deveria retornar erro contendo " + categoryNotExists)
+		ltests.GetMsgI18nError(err),
+		categoryNotExists.Other,
+		"Buscar uma categoria que não existe deveria retornar erro contendo " + categoryNotExists.Other)
 }
 
 func TestGetSubcategories_CategoryExists(t *testing.T) {

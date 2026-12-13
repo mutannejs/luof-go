@@ -36,9 +36,9 @@ func TestUpdateCategory_NotExists(t *testing.T) {
 		exists,
 		"Não deveria ser possível atualizar uma categoria que não existe")
 	assert.Equal(
-		ltests.GetMsgError(err),
-		categoryNotExists,
-		"Tentar atualizar uma categoria que não existe deveria retornar erro contendo " + categoryNotExists)
+		ltests.GetMsgI18nError(err),
+		categoryNotExists.Other,
+		"Tentar atualizar uma categoria que não existe deveria retornar erro contendo " + categoryNotExists.Other)
 }
 
 func TestUpdateCategory_Exists(t *testing.T) {

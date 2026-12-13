@@ -30,9 +30,9 @@ func TestDeleteLink_NotExists(t *testing.T) {
 		exists,
 		"Não deveria ser possível deletar um link que não existe")
 	assert.Equal(
-		ltests.GetMsgError(err),
-		linkNotExists,
-		"Tentativa de deletar um link que não existe deveria retornar erro contendo " + linkNotExists)
+		ltests.GetMsgI18nError(err),
+		linkNotExists.Other,
+		"Tentativa de deletar um link que não existe deveria retornar erro contendo " + linkNotExists.Other)
 }
 
 func TestDeleteLink_Exists(t *testing.T) {

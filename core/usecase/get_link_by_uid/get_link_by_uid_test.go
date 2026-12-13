@@ -31,9 +31,9 @@ func TestGetLinkByUid_NotExists(t *testing.T) {
 		link,
 		"Deveria ser retornado zero para um uid inválido")
 	assert.Equal(
-		ltests.GetMsgError(err),
-		linkNotExists,
-		"Buscar um link que não existe deveria retornar erro contendo " + linkNotExists)
+		ltests.GetMsgI18nError(err),
+		linkNotExists.Other,
+		"Buscar um link que não existe deveria retornar erro contendo " + linkNotExists.Other)
 }
 
 func TestGetLinkByUid_Exists(t *testing.T) {

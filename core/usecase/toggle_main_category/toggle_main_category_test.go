@@ -53,9 +53,9 @@ func TestToggleMainCategory_NotExists(t *testing.T) {
 	err := tmc.Execute(mockUidLink, mockUidCategory, true)
 
 	assert.Equal(
-		ltests.GetMsgError(err),
-		notBelongs,
-		"Tentar alterar a importância da categoria de um link, tal que a relação entre eles não existe, deveria retornar erro contendo " + notBelongs)
+		ltests.GetMsgI18nError(err),
+		notBelongs.Other,
+		"Tentar alterar a importância da categoria de um link, tal que a relação entre eles não existe, deveria retornar erro contendo " + notBelongs.Other)
 }
 
 func TestToggleMainCategory_Exists(t *testing.T) {
