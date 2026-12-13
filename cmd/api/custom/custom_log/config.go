@@ -8,20 +8,24 @@ import (
 	"time"
 
 	"github.com/mutannejs/luof-go/pkg/li18n"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )
 
 const DEFAULT_LANG = "en"
 
-func GetLogLang(env map[string]string) string {
+func GetLogLang(
+	env map[string]string,
+	bundle *i18n.Bundle,
+) *i18n.Localizer {
 	lang, ok := env["LANG"]
 
 	if !ok || !slices.Contains(li18n.AVAILABLE_LANGUAGES, lang) {
-		return DEFAULT_LANG
+		lang = DEFAULT_LANG
 	}
 
-	return lang
+	return i18n.NewLocalizer(bundle, lang)
 }
 
 func SetConfig(env map[string]string) {

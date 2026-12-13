@@ -12,9 +12,9 @@ func SetMiddleware(
 	e *echo.Echo,
 	repositories repository.Repositories,
 	bundle *i18n.Bundle,
-	logLang string,
+	logLocalizer *i18n.Localizer,
 ) {
 	e.Pre(middleware.AddTrailingSlash())
 
-	e.Use(contextMiddleware(repositories, bundle, logLang))
+	e.Use(contextMiddleware(repositories, bundle, logLocalizer))
 }
