@@ -54,10 +54,12 @@ func getErrors(
 	errMsg *li18n.Message,
 	i18nErrs ...*li18n.Message,
 ) *ValueError {
-	var errs = make([]*li18n.Message, 0)
+	var errs []*li18n.Message
 
 	if i18nErrs != nil {
 		errs = i18nErrs
+	} else {
+		errs = make([]*li18n.Message, 0)
 	}
 
 	return &ValueError{

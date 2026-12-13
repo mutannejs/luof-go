@@ -55,7 +55,7 @@ func (cr *CRequest) getEncodedJsonBody(
 	encodedBody, encodedBodyErr := json.Marshal(bodyMap)
 
 	if bodyErr != nil || encodedBodyErr != nil {
-		vErr = &lerror.ValueError{}
+		vErr = lerror.NewValueError()
 		vErr.AppendErr(li18n.NewI18nMessage(JSON_BODY_ERR))
 	} else if validations.JsonBody != nil {
 		parseErrs := validations.JsonBody.Parse(bodyMap, values.JsonBody)
@@ -89,7 +89,7 @@ func (cr *CRequest) getEncodedParams(
 	encodedParams, encodedParamsErr := json.Marshal(paramsMap)
 
 	if encodedParamsErr != nil {
-		vErr = &lerror.ValueError{}
+		vErr = lerror.NewValueError()
 		vErr.AppendErr(li18n.NewI18nMessage(PARAMS_ERR))
 	} else if validations.Params != nil {
 		parseErrs := validations.Params.Parse(paramsMap, values.Params)
@@ -135,7 +135,7 @@ func (cr * CRequest) setValidateErr(
 			errors.New(strings.Join(issue.Path, ".") + ": " + issue.Message))
 	}
 
-	vErr = &lerror.ValueError{}
+	vErr = lerror.NewValueError()
 	vErr.AppendErr(msgError, errs...)
 	return
 }

@@ -22,6 +22,12 @@ type ValueError struct {
 	errors []MsgErrors
 }
 
+func NewValueError() *ValueError {
+	return &ValueError{
+		code: INTERNAL_SERVER_ERROR,
+		errors: make([]MsgErrors, 0)}
+}
+
 func (v *ValueError) GetCode() int {
 	return v.code
 }
@@ -40,10 +46,5 @@ func (v *ValueError) AppendErr(msg *li18n.Message, errors ...*li18n.Message) {
 	}
 
 	var mE = MsgErrors{msg, errs}
-
-	if v.errors == nil {
-		v.errors = []MsgErrors{mE}
-	} else {
-		v.errors = append(v.errors, mE)
-	}
+	v.errors = append(v.errors, mE)
 }

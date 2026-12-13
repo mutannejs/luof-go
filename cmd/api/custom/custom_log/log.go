@@ -130,7 +130,7 @@ func (l *CLog) ReturnErr(vErr *lerror.ValueError) error {
 		RawJSON(logKeyErrors, errorsByteSlice).
 		Send()
 
-		return echo.NewHTTPError(vErr.GetCode(), vErr.GetErrors())
+		return echo.NewHTTPError(vErr.GetCode(), vErr.GetTranslatedErrors(l.Localizer))
 }
 
 /**
@@ -179,7 +179,7 @@ func (l *CLog) LogRequest(
 	}
 
 	if vErr != nil {
-		errorsByteSlice, err := json.Marshal(vErr.GetErrors())
+		errorsByteSlice, err := json.Marshal(vErr.GetTranslatedErrors(l.Localizer))
 		if err != nil {
 			logReq.Err(err).Send()
 			return

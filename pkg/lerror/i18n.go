@@ -17,9 +17,8 @@ func (v *ValueError) GetTranslatedErrors(
 	l *i18n.Localizer,
 ) (translatedMsgErrs []TranslatedMsgError) {
 	for _, msgErr := range(v.errors) {
-		var msg = TranslateLi18nMsg(l, msgErr.Message)
+		var errs = make([]string, len(msgErr.Errors))
 
-		var errs []string
 		for _, li18nErr := range(msgErr.Errors) {
 			errs = append(errs, TranslateLi18nMsg(l, li18nErr))
 		}
@@ -27,7 +26,7 @@ func (v *ValueError) GetTranslatedErrors(
 		translatedMsgErrs = append(
 			translatedMsgErrs,
 			TranslatedMsgError{
-				msg,
+				TranslateLi18nMsg(l, msgErr.Message),
 				errs,
 			})
 	}
@@ -47,7 +46,7 @@ func TranslateLi18nMsg (
 	} else {
 		var msgErr, err = l.LocalizeMessage(li18nErr.I18nMessage)
 
-		if err == nil {
+		if err != nil {
 			return li18nErr.I18nMessage.ID
 		}
 

@@ -1,13 +1,13 @@
 package ltests
 
 import (
-	// "encoding/json"
-	// "strings"
-
-	// "github.com/mutannejs/luof-go/pkg/lerror"
+	"encoding/json"
+	"strings"
 
 	"github.com/go-resty/resty/v2"
 )
+
+
 
 type RequestFuncType func (map[string]string, map[string]string) (*resty.Response, error)
 type DeleteFuncType func (map[string]string) (*resty.Response, error)
@@ -82,23 +82,23 @@ func GetDelete(c *resty.Client, urlBase string) DeleteFuncType {
 	}
 }
 
-// func GetFirstErrorKeys(res []byte) (keys []string) {
-// 	var errors []lerror.MsgErrors
+func GetFirstErrorKeys(res []byte) (keys []string) {
+	var errors []TranslatedMsgErrors
 
-// 	if err := json.Unmarshal(res, &errors); err != nil {
-// 		return nil
-// 	}
+	if err := json.Unmarshal(res, &errors); err != nil {
+		return nil
+	}
 
-// 	errs := errors[0].GetErrors()
-// 	for _, err := range errs {
-// 		key, _, found := strings.Cut(err, ":")
-// 		if found {
-// 			keys = append(keys, key)
-// 		}
-// 	}
+	errs := errors[0].GetErrors()
+	for _, err := range errs {
+		key, _, found := strings.Cut(err, ":")
+		if found {
+			keys = append(keys, key)
+		}
+	}
 
-// 	return
-// }
+	return
+}
 
 // func DeleteKeyInByteSlice(value []byte, key string) []byte {
 // 	var valueMap map[string]string
@@ -111,17 +111,17 @@ func GetDelete(c *resty.Client, urlBase string) DeleteFuncType {
 // 	return valueByteSlice
 // }
 
-// func GetResponseMessage(message string) (expectedJson []byte) {
-// 	expectedJson, _ = json.Marshal(
-// 		[]lerror.MsgErrors{
-// 			{
-// 				Message: message,
-// 				Errors: make([]string, 0),
-// 			},
-// 		})
-// 	return
-// }
+func GetResponseMessage(message string) (expectedJson []byte) {
+	expectedJson, _ = json.Marshal(
+		[]TranslatedMsgErrors{
+			{
+				Message: message,
+				Errors: make([]string, 0),
+			},
+		})
+	return
+}
 
-// func TrimResponse(mes, resp []byte) (string, string) {
-// 	return strings.TrimSpace(string(mes)), strings.TrimSpace(string(resp))
-// }
+func TrimResponse(mes, resp []byte) (string, string) {
+	return strings.TrimSpace(string(mes)), strings.TrimSpace(string(resp))
+}
