@@ -100,16 +100,16 @@ func GetFirstErrorKeys(res []byte) (keys []string) {
 	return
 }
 
-// func DeleteKeyInByteSlice(value []byte, key string) []byte {
-// 	var valueMap map[string]string
+func DeleteKeyInByteSlice(value []byte, key string) []byte {
+	var valueMap map[string]string
 
-// 	json.Unmarshal(value, &valueMap)
-// 	delete(valueMap, key)
+	json.Unmarshal(value, &valueMap)
+	delete(valueMap, key)
 
-// 	valueByteSlice, _ := json.Marshal(valueMap)
+	valueByteSlice, _ := json.Marshal(valueMap)
 
-// 	return valueByteSlice
-// }
+	return valueByteSlice
+}
 
 func GetResponseMessage(message string) (expectedJson []byte) {
 	expectedJson, _ = json.Marshal(

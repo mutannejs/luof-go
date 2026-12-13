@@ -95,7 +95,7 @@ func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_LinkNotExists() {
 		})
 
 	expectedJson, resBody := ltests.TrimResponse(
-		ltests.GetResponseMessage(domain.LINK_NOT_EXISTS),
+		ltests.GetResponseMessage(domain.LINK_NOT_EXISTS.Other),
 		res.Body())
 
 	ts.Equal(
@@ -106,7 +106,7 @@ func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_LinkNotExists() {
 	ts.Equal(
 		expectedJson,
 		resBody,
-		"Tentar alternar a categoria principal de um link, ambos não relacionados, deveria retornar erro contendo " + domain.LINK_NOT_EXISTS)
+		"Tentar alternar a categoria principal de um link, ambos não relacionados, deveria retornar erro contendo " + domain.LINK_NOT_EXISTS.Other)
 }
 
 func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_CategoryNotExists() {
@@ -119,7 +119,7 @@ func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_CategoryNotExists(
 		})
 
 	expectedJson, resBody := ltests.TrimResponse(
-		ltests.GetResponseMessage(domain.CATEGORY_NOT_EXISTS),
+		ltests.GetResponseMessage(domain.CATEGORY_NOT_EXISTS.Other),
 		res.Body())
 
 	ts.Equal(
@@ -130,7 +130,7 @@ func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_CategoryNotExists(
 	ts.Equal(
 		expectedJson,
 		resBody,
-		"Tentar alternar a categoria principal de um link, sendo que a categoria não existe, deveria retornar erro contendo " + domain.CATEGORY_NOT_EXISTS)
+		"Tentar alternar a categoria principal de um link, sendo que a categoria não existe, deveria retornar erro contendo " + domain.CATEGORY_NOT_EXISTS.Other)
 }
 
 func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_NotExists() {
@@ -143,7 +143,7 @@ func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_NotExists() {
 		})
 
 	expectedJson, resBody := ltests.TrimResponse(
-		ltests.GetResponseMessage(domain.NOT_BELONGS),
+		ltests.GetResponseMessage(domain.NOT_BELONGS.Other),
 		res.Body())
 
 	ts.Equal(
@@ -154,7 +154,7 @@ func (ts *ToggleMainCategoryTestSuite) TestToggleMainCategory_NotExists() {
 	ts.Equal(
 		expectedJson,
 		resBody,
-		"Tentar alternar a categoria principal de um link, ambos não relacionados, deveria retornar erro contendo " + domain.NOT_BELONGS)
+		"Tentar alternar a categoria principal de um link, ambos não relacionados, deveria retornar erro contendo " + domain.NOT_BELONGS.Other)
 }
 
 func TestToggleMainCategoryAllTests(t *testing.T) {

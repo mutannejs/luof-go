@@ -59,7 +59,7 @@ func (ts *DeleteLinkTestSuite) TestDeleteLink_NotExists() {
 	res, _ := ts.delete(map[string]string{"linkUid": domain.MockUidLink.String()})
 
 	expectedJson, resBody := ltests.TrimResponse(
-		ltests.GetResponseMessage(domain.LINK_NOT_EXISTS),
+		ltests.GetResponseMessage(domain.LINK_NOT_EXISTS.Other),
 		res.Body())
 
 	ts.Equal(
@@ -70,7 +70,7 @@ func (ts *DeleteLinkTestSuite) TestDeleteLink_NotExists() {
 	ts.Equal(
 		expectedJson,
 		resBody,
-		"Tentar deletar um link passando um uuid inválido deveria retornar o erro " + domain.LINK_NOT_EXISTS)
+		"Tentar deletar um link passando um uuid inválido deveria retornar o erro " + domain.LINK_NOT_EXISTS.Other)
 }
 
 func TestDeleteLinkAllTests(t *testing.T) {
