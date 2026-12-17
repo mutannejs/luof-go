@@ -14,12 +14,6 @@ var (
 )
 
 func Load() (env map[string]string, err error) {
-	env, err = loadEnv()
-
-	if err != nil {
-		return
-	}
-
 	var environment string
 	var isTest bool
 
@@ -27,30 +21,28 @@ func Load() (env map[string]string, err error) {
 	flag.BoolVar(&isTest, "test", false, "is test environment")
 	flag.Parse()
 
-	if isTest || environment == "test" {
-		env["ENV"] = "test"
-	} else if environment != "" {
-		env["ENV"] = environment
+	if isTest {
+		environment = "test"
 	}
 
-	return
+	return loadEnv(environment)
 }
 
 func LoadTest() (env map[string]string, err error) {
-	env, err = loadEnv()
-
-	if err == nil {
-		env["ENV"] = "test"
-	}
-
-	return
+	return loadEnv("test")
 }
 
-func loadEnv() (env map[string]string, err error) {
+func loadEnv(suffix string) (env map[string]string, err error) {
+	var envFile = ".env"
+
+	if len(suffix) > 0 {
+		envFile += "." + suffix
+	}
+
 	if lpath.ROOT_PATH == "" {
 		err = LENV_ERROR_LOAD
 	} else {
-		env, err = godotenv.Read(lpath.ROOT_PATH + "/.env")
+		env, err = godotenv.Read(lpath.GetAbsolutetPath(envFile))
 	}
 
 	return

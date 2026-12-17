@@ -1,5 +1,5 @@
-sql_queries/
-testdata/
-luof-go*
-.env
 .vscode/
+testdata/
+.env*
+!.env.example
+luof-go*.sqlite

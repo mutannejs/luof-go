@@ -20,16 +20,13 @@ import (
 
 const (
 	DEFAULT_PORT = "8123"
+	ERROR_LOADING_ENV = "error loading env"
 )
 
 var (
 	ERROR = &i18n.Message{
 		ID: "ERROR",
 		Other: "error",
-	}
-	ERROR_LOADING_ENV = &i18n.Message{
-		ID: "ERROR_LOADING_ENV",
-		Other: "error loading env",
 	}
 	ENV_LOADED_SUCCESSFULLY = &i18n.Message{
 		ID: "ENV_LOADED_SUCCESSFULLY",
@@ -86,7 +83,7 @@ func main() {
 
 	env, err = lenv.Load()
 	if err != nil {
-		log.Error().Err(err).Msg(logLocalizer.MustLocalizeMessage(ERROR_LOADING_ENV))
+		log.Error().Err(err).Msg(ERROR_LOADING_ENV)
 		return
 	}
 

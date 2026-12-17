@@ -21,8 +21,7 @@
 ##### Gerais
 
 - [ ] Voltar erro ao cliente quando ocorrer panic
-- [ ] Todos caminhos calculados pelo projeto não devem depender de git
-- [ ] Possibilidade de criar arquivos envs para cada ambiente
+- [X] Possibilidade de criar arquivos envs para cada ambiente
 - [ ] Rever, documentar e corrigir hooks do git
 
 #### Especificação
