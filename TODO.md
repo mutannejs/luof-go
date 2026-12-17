@@ -20,9 +20,8 @@
 
 ##### Gerais
 
-- [ ] Voltar erro ao cliente quando ocorrer panic
+- [X] Voltar erro ao cliente quando ocorrer panic
 - [X] Possibilidade de criar arquivos envs para cada ambiente
-- [ ] Rever, documentar e corrigir hooks do git
 
 #### Especificação
 
@@ -67,8 +66,9 @@
 
 - Entender como pode ser empregado no projeto
 
-#### Pre-commit
+#### Hooks do git
 
+- Rever, documentar e corrigir hooks do git
 - Adicionar verficação se todo cc.NoContent é acompanhado de http.StatusNoContent
 - Analisar possibilidade de adicionar outra verificações, inclusive semelhantes a anterior
 

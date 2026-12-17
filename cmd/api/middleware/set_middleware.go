@@ -17,4 +17,5 @@ func SetMiddleware(
 	e.Pre(middleware.AddTrailingSlash())
 
 	e.Use(contextMiddleware(repositories, bundle, logLocalizer))
+	e.Use(middleware.Recover())
 }
