@@ -1,4 +1,4 @@
-CREATE TABLE belongs_to (
+CREATE TABLE IF NOT EXISTS belongs_to (
 	uid_link CHARACTER(16) NOT NULL,
 	uid_category CHARACTER(16) NOT NULL,
 	is_main BOOLEAN,

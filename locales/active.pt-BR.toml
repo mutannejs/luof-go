@@ -34,9 +34,21 @@ other = "a categoria filha não existe"
 hash = "sha1-b1d23209a35c2703d5f74fb77f1b1bb0dc44e8e7"
 other = "db carregou com sucesso"
 
+[ENV_DB_INVALID]
+hash = "sha1-a835c3330a6f3d1bdedaf4e233f7c02ccaea172b"
+other = "a variável de ambiente 'DB' é inválida, deveria ser: sqlite"
+
+[ENV_DB_NOT_FOUND]
+hash = "sha1-0ce77fc381665cccca4245588eaa6048a0613d18"
+other = "a variável de ambiente 'DB' não foi encontrada"
+
 [ENV_LOADED_SUCCESSFULLY]
 hash = "sha1-ff776873a53a4941a7f1356ac3d6b5d5174f6523"
 other = "env carregou com sucesso em"
+
+[ERROR]
+hash = "sha1-11f9578d05e6f7bb58a3cdd00107e9f4e3882671"
+other = "erro"
 
 [ERROR_LOADING_DB]
 hash = "sha1-7bb909dd058a453c5b3e679bec37fec0278cae70"
@@ -85,6 +97,10 @@ other = "erro instanciando novo link"
 [LINK_NOT_EXISTS]
 hash = "sha1-31a6fd0192ca25c7d7fa525e47ae1361aa7c1b81"
 other = "o link buscado não existe"
+
+[LOADING_DB]
+hash = "sha1-c9ddec525620f60341c262889dc7f647a995b35c"
+other = "carregando o db em"
 
 [LOG_KEY_ERRORS]
 hash = "sha1-570043596e41f9067d43fbff99f1acb348a090bf"
@@ -141,6 +157,10 @@ other = "repositórios carregaram com sucesso"
 [RUNNING_MIGRATIONS]
 hash = "sha1-9a399122661e3921f7a0a1ba96ea7d6075830952"
 other = "executando migrations..."
+
+[SQLITE_DB_PATH_NOT_FOUND]
+hash = "sha1-a6bd8a6b7aea973b1631843833a657f874cb63f0"
+other = "a variável de ambiente 'SQLITE_DB_PATH' não foi encontrada"
 
 [UNKNOWN_ERROR]
 hash = "sha1-af6321ca7a8b8d025769a1d8bc508d6c21f44e08"

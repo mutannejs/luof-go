@@ -1,1 +1,1 @@
-DROP TABLE link;
+DROP TABLE IF EXISTS link;

@@ -54,7 +54,7 @@ func (ts *TestSuite) insertSubcategory(father, child string) *lerror.ValueError 
 
 func (ts *TestSuite) SetupSuite() {
 	env, _ := lenv.LoadTest()
-	db, _ := sqlite.GetConnection(env)
+	db, _ := sqlite.GetConnection(env, "loading db in")
 	lmigration.Migrate(db, categoryTableMigration, sqlite.GetMigration)
 	cr := New(db)
 

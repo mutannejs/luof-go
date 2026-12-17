@@ -10,11 +10,15 @@ import (
 )
 
 var (
-	LENV_ERROR_LOAD = errors.New("error load enviroment variables")
+	LENV_ERROR_LOAD = errors.New("error reading .env in project root path")
 )
 
 func Load() (env map[string]string, err error) {
 	env, err = loadEnv()
+
+	if err != nil {
+		return
+	}
 
 	var environment string
 	var isTest bool

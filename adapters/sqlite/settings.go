@@ -2,10 +2,11 @@ package sqlite
 
 import (
 	"database/sql"
-	"errors"
 	"os"
 
+	"github.com/mutannejs/luof-go/pkg/li18n"
 	"github.com/mutannejs/luof-go/pkg/lpath"
+	"github.com/nicksnyder/go-i18n/v2/i18n"
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database"
@@ -15,34 +16,46 @@ import (
 )
 
 var (
-	SQLITE_DB_PATH_NOT_FOUND = errors.New("the 'SQLITE_DB_PATH' env var not found")
+	SQLITE_DB_PATH_NOT_FOUND = &i18n.Message{
+		ID: "SQLITE_DB_PATH_NOT_FOUND",
+		Other: "the 'SQLITE_DB_PATH' env var not found"}
 )
 
-func GetConnection(env map[string]string) (db *sql.DB, err error) {
+func GetConnection(
+	env map[string]string,
+	lodingDbMsg string,
+) (db *sql.DB, li18nErr *li18n.Message) {
+	var err error
+	var absolutePath string
+
 	path, exists := env["SQLITE_DB_PATH"]
 
 	if !exists {
-		err = SQLITE_DB_PATH_NOT_FOUND
+		li18nErr = li18n.NewI18nMessage(SQLITE_DB_PATH_NOT_FOUND)
 		return
 	}
 
 	environmet, exists := env["ENV"]
-
 	if exists {
 		path += "." + environmet
 	}
-
 	path += ".sqlite"
-
-	var absolutePath = lpath.GetAbsolutetPath(path)
+	absolutePath = lpath.GetAbsolutetPath(path)
 
 	if _, err = os.OpenFile(absolutePath, os.O_CREATE, 0644); err != nil {
+		li18nErr = li18n.NewErrMessage(err)
 		return
 	}
 
-	log.Info().Str("sqlite_db_path", path).Msg("loading db")
+	log.Info().Str("sqlite_db_path", path).Msg(lodingDbMsg)
 
-	return sql.Open("sqlite", absolutePath + "?_pragma=foreign_keys=true")
+	db, err = sql.Open("sqlite", absolutePath + "?_pragma=foreign_keys=true")
+
+	if err != nil {
+		li18nErr = li18n.NewErrMessage(err)
+	}
+
+	return;
 }
 
 func GetMigration(db *sql.DB) (m *migrate.Migrate, err error) {

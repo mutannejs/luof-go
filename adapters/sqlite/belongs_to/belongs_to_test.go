@@ -36,7 +36,7 @@ type TestSuite struct {
 
 func (ts *TestSuite) SetupSuite() {
 	env, _ := lenv.LoadTest()
-	db, _ := sqlite.GetConnection(env)
+	db, _ := sqlite.GetConnection(env, "loading db in")
 	lmigration.Migrate(db, belongsToTableMigration, sqlite.GetMigration)
 	lr := link.New(db)
 	cr := category.New(db)

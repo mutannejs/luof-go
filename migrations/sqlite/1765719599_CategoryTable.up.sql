@@ -1,4 +1,4 @@
-CREATE TABLE category (
+CREATE TABLE IF NOT EXISTS category (
 	uid_category CHARACTER(16) PRIMARY KEY,
 	name VARCHAR(200) NOT NULL,
 	description TEXT,

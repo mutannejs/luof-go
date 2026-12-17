@@ -32,7 +32,7 @@ type TestSuite struct {
 
 func (ts *TestSuite) SetupSuite() {
 	env, _ := lenv.LoadTest()
-	db, _ := sqlite.GetConnection(env)
+	db, _ := sqlite.GetConnection(env, "loading db in")
 	lmigration.Migrate(db, linkTableMigration, sqlite.GetMigration)
 	lr := New(db)
 

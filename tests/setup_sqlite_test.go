@@ -17,10 +17,12 @@ func TestSetupSqlite(t *testing.T) {
 	env, err := lenv.LoadTest()
 	assert.NoError(err, "Tentar carregar as variáveis de ambiente não deveria retornar erro")
 
-	db, err := sqlite.GetConnection(env)
-	assert.NoError(err, "Tentar se conectar com o sqlite não deveria retornar erro")
+	db, li18nErr := sqlite.GetConnection(env, "loading db in")
+	assert.Nil(li18nErr, "Tentar se conectar com o sqlite não deveria retornar erro")
 
 
+	err = lmigration.Down(db, sqlite.GetMigration)
+	assert.NoError(err, "Tentar downgradar o banco não deveria retornar erro")
 	err = lmigration.Drop(db, sqlite.GetMigration)
 	assert.NoError(err, "Tentar dropar o banco não deveria retornar erro")
 

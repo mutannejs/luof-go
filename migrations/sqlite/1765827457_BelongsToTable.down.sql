@@ -1,1 +1,1 @@
-DROP TABLE belongs_to;
+DROP TABLE IF EXISTS belongs_to;

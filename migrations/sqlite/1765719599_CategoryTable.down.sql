@@ -1,1 +1,1 @@
-DROP TABLE category;
+DROP TABLE IF EXISTS category;

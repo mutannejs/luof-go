@@ -23,6 +23,10 @@ const (
 )
 
 var (
+	ERROR = &i18n.Message{
+		ID: "ERROR",
+		Other: "error",
+	}
 	ERROR_LOADING_ENV = &i18n.Message{
 		ID: "ERROR_LOADING_ENV",
 		Other: "error loading env",
@@ -38,6 +42,10 @@ var (
 	REPOSITORY_LOADED_SUCCESSFULLY = &i18n.Message{
 		ID: "REPOSITORY_LOADED_SUCCESSFULLY",
 		Other: "repository loaded successfully",
+	}
+	LOADING_DB = &i18n.Message{
+		ID: "LOADING_DB",
+		Other: "loading db in",
 	}
 	ERROR_LOADING_DB = &i18n.Message{
 		ID: "ERROR_LOADING_DB",
@@ -68,44 +76,45 @@ var (
 func main() {
 	var (
 		bundle *i18n.Bundle
+		db *sql.DB
 		env map[string]string
 		err error
-		db *sql.DB
+		li18nErr *li18n.Message
 		logLocalizer *i18n.Localizer
 		repoSettings adapters.RepositorySettings
 	)
 
 	env, err = lenv.Load()
-
-	bundle = li18n.GetBundle()
-	logLocalizer = custom_log.GetLogLang(env, bundle)
-
-	custom_log.SetConfig(env)
-
 	if err != nil {
 		log.Error().Err(err).Msg(logLocalizer.MustLocalizeMessage(ERROR_LOADING_ENV))
 		return
-	} else {
-		log.Info().Msg(
-			logLocalizer.MustLocalizeMessage(ENV_LOADED_SUCCESSFULLY) +
-			" '" + env["ENV"] + "'")
 	}
 
-	repoSettings, err = adapters.GetRepositorySettings(env)
+	bundle = li18n.GetBundle()
+	logLocalizer = custom_log.GetLogLang(env, bundle)
+	custom_log.SetConfig(env)
 
-	if err != nil {
-		log.Error().Err(err).Msg(
-			logLocalizer.MustLocalizeMessage(ERROR_LOADING_REPOSITORY))
+	log.Info().Msg(logLocalizer.MustLocalizeMessage(ENV_LOADED_SUCCESSFULLY) +
+		" '" + env["ENV"] + "'")
+
+	repoSettings, li18nErr = adapters.GetRepositorySettings(env)
+	if li18nErr != nil {
+		log.Error().
+			Str(logLocalizer.MustLocalizeMessage(ERROR), li18nErr.Translated(logLocalizer)).
+			Msg(logLocalizer.MustLocalizeMessage(ERROR_LOADING_REPOSITORY))
 		return
 	} else {
 		log.Info().Msg(
 			logLocalizer.MustLocalizeMessage(REPOSITORY_LOADED_SUCCESSFULLY))
 	}
 
-	db, err = repoSettings.GetConnection(env)
-
-	if err != nil {
-		log.Error().Err(err).Msg(logLocalizer.MustLocalizeMessage(ERROR_LOADING_DB))
+	db, li18nErr = repoSettings.GetConnection(
+		env,
+		logLocalizer.MustLocalizeMessage(LOADING_DB))
+	if li18nErr != nil {
+		log.Error().
+			Str(logLocalizer.MustLocalizeMessage(ERROR), li18nErr.Translated(logLocalizer)).
+			Msg(logLocalizer.MustLocalizeMessage(ERROR_LOADING_DB))
 		return
 	} else {
 		log.Info().Msg(logLocalizer.MustLocalizeMessage(DB_LOADED_SUCCESSFULLY))
@@ -124,12 +133,12 @@ func main() {
 			logLocalizer.MustLocalizeMessage(MIGRATIONS_COMPLETED_SUCCESSFULLY))
 	}
 
-	if startServer(
+	if err = startServer(
 		env,
 		repoSettings.GetRepositories(db),
 		bundle,
 		logLocalizer,
-	) != nil {
+	); err != nil {
 		log.Error().Err(err).Msg(
 			logLocalizer.MustLocalizeMessage(ERROR_START_SERVER_API))
 	}
